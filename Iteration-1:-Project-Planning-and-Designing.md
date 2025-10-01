@@ -1,1 +1,1 @@
-.
+[User Story PDF](https://github.com/snuhcs-course/swpp-2025-project-team-05/blob/main/docs/Team%205%20-%20User%20Story.pdf)
