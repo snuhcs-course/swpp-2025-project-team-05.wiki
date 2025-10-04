@@ -1,30 +1,29 @@
-# Document Revision History
+# 1. Document Revision History
 * v1 (2025-10-02) Added user story.
 
-# Project Abstract
+# 2. Project Abstract
 “Veato” is a group meal decision assistant that removes the friction of “what should we eat?” by separating hard constraints (allergies, dietary rules, budget caps) from soft preferences (cuisine, spice, heaviness, price sensitivity), filtering candidates by hard constraints first, and then ranking options with a weighted Borda + veto aggregation. The MVP focuses on menu/category (not venue) to maximize feasibility and minimize time-to-consensus for small groups (3–6). Core features include team creation/invites, Top-3 poll recommendations, one-tap voting with tie-breakers, meal logging with satisfaction check-ins, and explainability (“why was this suggested?”). 
 
 
-# Customer
+# 3. Customer
 Primary users are small groups (friends, classmates, clubs, teams, families) that frequently struggle to agree on a menu and need a fast, fair consensus.
 
-# Competitive Landscape
-<html><head></head><body>
-Feature / App | General Food Finders | Polling Tools | Veato (This App)
--- | -- | -- | --
-Constraint-first filtering (allergy/budget veto) | Limited | None | Yes
-Soft-preference aggregation (weighted Borda + veto) | No | No | Yes
-Team creation & invite link/code | Some | Yes | Yes
-Top-3 auto-proposal for polls | No | No | Yes
-Explainability (“why this?”) | Rare | No | Yes
-Learning from logs (online updates) | Rare | No | Yes
-Privacy controls (hide items, delete/export) | Varies | No | Yes
+# 4. Competitive Landscape
+| Feature / App                                       | General Food Finders | Polling Tools | **Veato (This App)** |
+| --------------------------------------------------- | -------------------- | ------------- | -------------------- |
+| Constraint-first filtering (allergy/budget veto)    | Limited              | None          | **Yes**              |
+| Soft-preference aggregation (weighted Borda + veto) | No                   | No            | **Yes**              |
+| Team creation & invite link/code                    | Some                 | Yes           | **Yes**              |
+| Top-3 auto-proposal for polls                       | No                   | No            | **Yes**              |
+| Explainability (“why this?”)                        | Rare                 | No            | **Yes**              |
+| Learning from logs (online updates)                 | Rare                 | No            | **Yes**              |
+| Privacy controls (hide items, delete/export)        | Varies               | No            | **Yes**              |
 
-</body></html>
-# Functional Requirements
+
+# 5. Functional Requirements
 ## User Stories
 
-### 1. User Authentication
+### I. User Authentication
 
 - Story:  
     As a new user, I want to create an account with an ID and password so that I can securely access and personalize my experience within the app.  
@@ -36,7 +35,7 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
 
 ---
 
-### 2. Smart Food Profile Setup (First Startup)
+### II. Smart Food Profile Setup (First Startup)
 
 - Story:  
     As a user, I want to input my dietary restrictions, preferred cuisines, spice tolerance, budget, and meal timing/schedule when I first use the app so that the system can automatically generate menu recommendations that fit my lifestyle.  
@@ -54,7 +53,7 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
 
 ---
 
-### 3. Updating Food Profiles
+### III. Updating Food Profiles
 
 - Story:  
     As a user, I want to view, update, or delete my food profile so that my changing preferences and restrictions are always reflected in group recommendations.  
@@ -65,7 +64,7 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
 
 ---
 
-### 4. Voting Session & Team Recommendation
+### IV. Voting Session & Team Recommendation
 
 - Story:  
     As a team leader, I want to create a team (via invitation links) and start a voting session so that members can collaboratively vote on menus that satisfy everyone’s profiles and constraints.  
@@ -91,7 +90,7 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
  
 ---
 
-### 5. Menu Logging
+### V. Menu Logging
 
 - Story:  
     As a user, I want to log my meals by searching for food and selecting its category/details so that I can keep a record of my eating habits without tedious manual input.  
@@ -103,7 +102,7 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
 
 ---
 
-### 6. Secure Data Storage
+### VI. Secure Data Storage
 
 - Story:  
     As a user, I want my account and profile data to be stored securely so that I can trust that my personal information is safe.  
@@ -111,11 +110,18 @@ Privacy controls (hide items, delete/export) | Varies | No | Yes
 - Acceptance Criteria:  
 	Data is encrypted in storage and transit.  
 
-
-
-
-
 # Non-functional Requirements:
+| Non-functional requirement | Details |
+|---|---|
+| Performance | The system should return a Top-3 recommendation and render poll UIs quickly, with API p95 latency under ~300 ms and typical group decisions completed within about 2 minutes for teams of up to five members. |
+| Reliability & availability | Poll creation, voting, and notifications should be idempotent and resilient to retries, with weekly backups of decision records and a monthly uptime target of at least 99.5%. |
+| Scalability | The service should support growth to roughly 100 teams per user and a catalog of 10k menu items by scaling stateless ranking services horizontally and caching expensive computations. |
+| Security & privacy | User credentials must be hashed (e.g., Argon2/BCrypt), access should use short-lived JWTs with refresh, and users must be able to export or delete their data while team resources remain protected by role-based access controls. |
+| Usability & accessibility | Interactions should be one-tap where possible with clear “why” explanations, readable text, and accessible labels and touch targets that meet common mobile accessibility guidelines. |
+| Localization | The UI should support Korean and English with correct number, currency, and date formatting, and no mixed-locale strings. |
+| Observability | The system should emit structured logs for the poll lifecycle, track key metrics (TTD, consensus rate, satisfaction), and include tracing for the Top-3 pipeline with dashboards and alerts on SLO breaches. |
+| Design consistency | Screens should follow consistent patterns for polling and explanations, use a shared component library, and avoid visual drift across views and releases. |
+
 
 # User Interface Requirements
 
