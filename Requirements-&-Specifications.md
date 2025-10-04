@@ -2,13 +2,25 @@
 * v1 (2025-10-02) Added user story.
 
 # Project Abstract
-Deciding “what to eat next” is a universal micro‑pain for individuals but slow and awkward for groups. Solo decisions are easy; group decisions are slow and often awkward. We aim to remove friction with an AI‑assisted recommender that learns each person’s preferences and constraints, then proposes a small set of menus that maximize group satisfaction while respecting hard constraints (e.g., allergies) through constraint-first, group-level decision optimization.
+“Veato” is a group meal decision assistant that removes the friction of “what should we eat?” by separating hard constraints (allergies, dietary rules, budget caps) from soft preferences (cuisine, spice, heaviness, price sensitivity), filtering candidates by hard constraints first, and then ranking options with a weighted Borda + veto aggregation. The MVP focuses on menu/category (not venue) to maximize feasibility and minimize time-to-consensus for small groups (3–6). Core features include team creation/invites, Top-3 poll recommendations, one-tap voting with tie-breakers, meal logging with satisfaction check-ins, and explainability (“why was this suggested?”). 
 
 
 # Customer
+Primary users are small groups (friends, classmates, clubs, teams, families) that frequently struggle to agree on a menu and need a fast, fair consensus.
 
 # Competitive Landscape
+<html><head></head><body>
+Feature / App | General Food Finders | Polling Tools | Veato (This App)
+-- | -- | -- | --
+Constraint-first filtering (allergy/budget veto) | Limited | None | Yes
+Soft-preference aggregation (weighted Borda + veto) | No | No | Yes
+Team creation & invite link/code | Some | Yes | Yes
+Top-3 auto-proposal for polls | No | No | Yes
+Explainability (“why this?”) | Rare | No | Yes
+Learning from logs (online updates) | Rare | No | Yes
+Privacy controls (hide items, delete/export) | Varies | No | Yes
 
+</body></html>
 # Functional Requirements
 ## User Stories
 
