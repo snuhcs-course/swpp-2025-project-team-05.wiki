@@ -110,18 +110,15 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 - Acceptance Criteria:  
 	Data is encrypted in storage and transit.  
 
-# Non-functional Requirements:
+# 6. Non-functional Requirements:
 | Non-functional requirement | Details |
 |---|---|
-| Performance | The system should return a Top-3 recommendation and render poll UIs quickly, with API p95 latency under ~300 ms and typical group decisions completed within about 2 minutes for teams of up to five members. |
-| Reliability & availability | Poll creation, voting, and notifications should be idempotent and resilient to retries, with weekly backups of decision records and a monthly uptime target of at least 99.5%. |
-| Scalability | The service should support growth to roughly 100 teams per user and a catalog of 10k menu items by scaling stateless ranking services horizontally and caching expensive computations. |
-| Security & privacy | User credentials must be hashed (e.g., Argon2/BCrypt), access should use short-lived JWTs with refresh, and users must be able to export or delete their data while team resources remain protected by role-based access controls. |
+| Performance | The system should return a Top-3 recommendation and render poll UIs quickly, with typical group decisions completed within about 2 minutes for teams of up to five members. |
+| Reliability & availability | Poll creation, voting, and notifications should be idempotent and resilient to retries. |
 | Usability & accessibility | Interactions should be one-tap where possible with clear “why” explanations, readable text, and accessible labels and touch targets that meet common mobile accessibility guidelines. |
-| Localization | The UI should support Korean and English with correct number, currency, and date formatting, and no mixed-locale strings. |
-| Observability | The system should emit structured logs for the poll lifecycle, track key metrics (TTD, consensus rate, satisfaction), and include tracing for the Top-3 pipeline with dashboards and alerts on SLO breaches. |
 | Design consistency | Screens should follow consistent patterns for polling and explanations, use a shared component library, and avoid visual drift across views and releases. |
 
 
-# User Interface Requirements
-
+# 7. User Interface Requirements
+## 7.1 Work Flow 
+Add image of work flow (sehee jang)
