@@ -112,10 +112,10 @@ Recoder: Jonghyuk Ahn
 - Discussed and finalized GitHub Management workflow -> use GitKraken for easier visualization and branching
 - Completed Wireframe (P4) and Class Diagram (P5)
 - PM(SiOn Kang) assigned feature development task and members began coding:
-  - ShuXian Chow: User Authentication, Login, Logout (P7)
-  - Dongwan Ha: My Teams Page (P8)
-  - Jonghyuk Ahn: My Profile Page (P9) & App-Startup Page (P10)
-  - Sehee Jang: Voting Session Page (P11)
+  - ShuXian Chow: User Authentication, Login, Logout
+  - Dongwan Ha: My Teams Page
+  - Jonghyuk Ahn: My Profile Page & App-Startup Page
+  - Sehee Jang: Voting Session Page
 
 </details>
 
