@@ -10,7 +10,7 @@
 Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **External Storage**, and **AI module**.  
 The frontend (Android) communicates with the backend (Django REST API) via HTTP using **Retrofit**, while the backend runs on **Amazon EC2**, stores data in **MySQL**, and integrates with **Amazon S3** and **PyTorch-based AI** for model inference.
 
-![System Architecture](../docs/Architecture_.png)
+![System Architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Architecture_.png)
 
 #### **External Libraries**
 - **Frontend (Android)**
@@ -34,7 +34,7 @@ This section details the **core class diagrams** and **data models** across the 
 ### **2. User Authentication Module**
 Handles user registration, login, and session management.
 
-![Login UML](../docs/Picture1.png)
+![Login UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture1.png)
 
 #### **Key Classes**
 - `LoginActivity`, `RegisterActivity`, `MainActivity`
@@ -52,9 +52,9 @@ Handles user registration, login, and session management.
 ### **3. User Profile & Onboarding Flow**
 Responsible for collecting and managing user preferences (dietary, budget, cuisine, etc.).
 
-![Onboarding UML](../docs/Picture2.png)
-![UserProfile Repository UML](../docs/Picture3.png)
-![UserProfile Model UML](../docs/Picture4.png)
+![Onboarding UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture2.png)  
+![UserProfile Repository UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture3.png)  
+![UserProfile Model UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture4.png)
 
 #### **Key Components**
 - `OnboardingViewModel`, `OnboardingState`, `OnboardingScreen`
@@ -74,8 +74,8 @@ Responsible for collecting and managing user preferences (dietary, budget, cuisi
 ### **4. Team & Menu Recommendation Module**
 Supports team creation, history tracking, and collaborative menu voting.
 
-![Team UML](../docs/Picture5.png)
-![Voting Session UML](../docs/Picture6.png)
+![Team UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture5.png)  
+![Voting Session UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture6.png)
 
 #### **Key Classes**
 - `TeamListActivity`, `TeamDetailActivity`
