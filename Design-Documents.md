@@ -1,26 +1,129 @@
-# Document Revision History
+##  Document Revision History
 
-# System Design
 
-## System Architecture
+---
 
-## Class Diagrams & Data Models
-### 1. User Authentication Class Diagram 
-<img width="668" height="795" alt="Screenshot 2025-10-05 at 4 03 45 AM" src="https://github.com/user-attachments/assets/53cd348a-193e-4183-b204-d3f9c6137b10" />
+## System Design
 
-### 2. Smart Profiles + Setup Class Diagram
-<img width="1382" height="733" alt="Screenshot 2025-10-05 at 4 05 28 AM" src="https://github.com/user-attachments/assets/712fea14-c4c0-42c9-80e1-f0adb9002f3a" />
+### **1. High-Level Architecture**
 
-### 3. My Teams Page & Selected Team Page Class Diagram 
-<img width="576" height="702" alt="Screenshot 2025-10-05 at 4 06 01 AM" src="https://github.com/user-attachments/assets/dc1aa14c-eba8-4eb6-8292-3b8a0adae6fc" />
+Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **External Storage**, and **AI module**.  
+The frontend (Android) communicates with the backend (Django REST API) via HTTP using **Retrofit**, while the backend runs on **Amazon EC2**, stores data in **MySQL**, and integrates with **Amazon S3** and **PyTorch-based AI** for model inference.
 
-### 4. Voting Page + Results Class Diagram 
-<img width="977" height="772" alt="Screenshot 2025-10-05 at 4 08 00 AM" src="https://github.com/user-attachments/assets/27af36d8-ee99-44b5-8bb6-0dfecdfa84b4" />
+![System Architecture](../docs/Architecture_.png)
 
-## Database Schema
+#### **External Libraries**
+- **Frontend (Android)**
+  - Kotlin
+  - Retrofit (network communication)
+  - Glide (image loading)
+- **Backend (Django)**
+  - Django REST Framework
+  - MySQL Connector
+  - Boto3 (AWS S3)
+  - PyTorch (AI inference)
 
-# Testing Plan
+---
 
-## Unit & Integration Testing
+## Class Diagrams and Data Models
 
-## Acceptance Testing
+This section details the **core class diagrams** and **data models** across the frontend and backend.
+
+---
+
+### **2. User Authentication Module**
+Handles user registration, login, and session management.
+
+![Login UML](../docs/Picture1.png)
+
+#### **Key Classes**
+- `LoginActivity`, `RegisterActivity`, `MainActivity`
+- `User`, `UsernameIndex`
+  
+**Responsibilities**
+- `LoginActivity`: Handles authentication, navigation to registration, and session handling.
+- `RegisterActivity`: Creates new user accounts and assigns usernames.
+- `MainActivity`: Redirects to main screen after login.
+- `User`: Represents stored user data in Firebase/Backend.
+- `UsernameIndex`: Maps username to unique user ID.
+
+---
+
+### **3. User Profile & Onboarding Flow**
+Responsible for collecting and managing user preferences (dietary, budget, cuisine, etc.).
+
+![Onboarding UML](../docs/Picture2.png)
+![UserProfile Repository UML](../docs/Picture3.png)
+![UserProfile Model UML](../docs/Picture4.png)
+
+#### **Key Components**
+- `OnboardingViewModel`, `OnboardingState`, `OnboardingScreen`
+- `UserProfileRepository`, `UserProfileRepositoryImpl`
+- `ProfileLocalDataSource`, `ProfileRemoteDataSource`
+- `UserProfile`, `HardConstraints`, `SoftPreferences`
+
+**Responsibilities**
+- `OnboardingViewModel`: Manages state and logic for onboarding screens.
+- `UserProfileRepository`: Abstract interface to sync profile data.
+- `ProfileLocalDataSource`: Local (Room/DataStore) persistence.
+- `ProfileRemoteDataSource`: Remote (API) sync with backend.
+- `UserProfile`: Core data class containing both hard and soft preferences.
+
+---
+
+### **4. Team & Menu Recommendation Module**
+Supports team creation, history tracking, and collaborative menu voting.
+
+![Team UML](../docs/Picture5.png)
+![Voting Session UML](../docs/Picture6.png)
+
+#### **Key Classes**
+- `TeamListActivity`, `TeamDetailActivity`
+- `Team`, `User`, `TeamMenuHistory`
+- `VotingSessionActivity`, `VotingSessionViewModel`, `VoteRepository`
+- `Ballot`, `Candidate`, `VoteResult`, `VoteRules`
+
+**Responsibilities**
+- `TeamListActivity`: Displays all teams for a user.
+- `TeamDetailActivity`: Manages specific team details and session start.
+- `Team`: Represents a group of users and their menu history.
+- `VotingSessionActivity`: Handles voting sessions and result visualization.
+- `VoteRepository`: Business logic layer managing session lifecycle and ballots.
+
+---
+
+## Database Model (ER Overview)
+
+| Entity | Attributes | Relationships |
+|--------|-------------|----------------|
+| **User** | userID, username, credentials | Has many Teams, Ballots |
+| **Team** | teamID, teamName, members | Has many TeamMenuHistory |
+| **TeamMenuHistory** | teamID, menuName, timestamp | Linked to Team and Users |
+| **UserProfile** | userID, constraints, preferences | Has one HardConstraints, one SoftPreferences |
+| **Ballot** | ballotID, votes, result | Linked to Candidate and VoteResult |
+
+---
+
+## 🧪 Testing Plan (Iteration 3+)
+
+### **Unit & Integration Testing**
+
+| Component | Framework | Coverage Goal |
+|------------|------------|----------------|
+| ViewModel (MVVM) | JUnit, Mockito | ≥ 80% |
+| Repository Layer | JUnit, MockK | ≥ 80% |
+| Django Backend APIs | Pytest | ≥ 75% |
+| Database (MySQL) | Django TestCase | ≥ 70% |
+
+### **Acceptance Testing**
+
+| # | User Story | Expected Result |
+|---|-------------|----------------|
+| 1 | As a new user, I can register and log in securely. | Redirect to main screen |
+| 2 | As a user, I can set dietary and cuisine preferences. | Profile saved and retrievable |
+| 3 | As a user, I can create or join a team. | Team visible in dashboard |
+| 4 | As a team, we can start a voting session. | Voting result calculated |
+| 5 | As a team, I can view past menu histories. | History loads correctly |
+
+---
+
