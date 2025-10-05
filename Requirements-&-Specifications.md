@@ -120,5 +120,6 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 
 
 # 7. User Interface Requirements
-## 7.1 Work Flow 
-Add image of work flow (sehee jang)
+## UI Wireframe
+<img width="1196" height="872" alt="Screenshot 2025-10-05 at 7 10 02 PM" src="https://github.com/user-attachments/assets/db601ef6-4ffb-4bf7-a4cc-883d77cc1d9f" />
+
