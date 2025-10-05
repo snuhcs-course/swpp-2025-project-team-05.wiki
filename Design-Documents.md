@@ -1,5 +1,8 @@
 ##  Document Revision History
-
+| Version | Date | Author(s) | Key Updates |
+|----------|------|------------|--------------|
+| 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
+| 1.0 | Oct 1 2025 | 강시온 | Initial version: Added template |
 
 ---
 
@@ -16,20 +19,16 @@ The frontend (Android) communicates with the backend (Django REST API) via HTTP 
 - **Frontend (Android)**
   - Kotlin
   - Retrofit (network communication)
-  - Glide (image loading)
+  - Glide (Optional: TBD)
 - **Backend (Django)**
   - Django REST Framework
   - MySQL Connector
-  - Boto3 (AWS S3)
+  - AWS S3
   - PyTorch (AI inference)
 
 ---
 
 ## Class Diagrams and Data Models
-
-This section details the **core class diagrams** and **data models** across the frontend and backend.
-
----
 
 ### **2. User Authentication Module**
 Handles user registration, login, and session management.
@@ -44,7 +43,7 @@ Handles user registration, login, and session management.
 - `LoginActivity`: Handles authentication, navigation to registration, and session handling.
 - `RegisterActivity`: Creates new user accounts and assigns usernames.
 - `MainActivity`: Redirects to main screen after login.
-- `User`: Represents stored user data in Firebase/Backend.
+- `User`: Represents stored user data in Backend.
 - `UsernameIndex`: Maps username to unique user ID.
 
 ---
@@ -104,7 +103,7 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 ---
 
-## 🧪 Testing Plan (Iteration 3+)
+## Testing Plan (Iteration 3+: TBD)
 
 ### **Unit & Integration Testing**
 
