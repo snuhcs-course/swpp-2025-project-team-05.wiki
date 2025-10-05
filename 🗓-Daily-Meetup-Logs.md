@@ -1,6 +1,8 @@
 
 <details open>
-<summary>🗒 <b>2025-10-05</b></summary>
+<summary>🗒 <b>2025-10-05</b> <b>1800-1810</b> </summary>
+
+Recoder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** ...
@@ -23,16 +25,18 @@
   - ‼️ **Blockers:** ...
 
 - **쉬슈잔**
-  - ✅ **Yesterday:** ...
-  - 🧵 **Today:** ...
-  - ‼️ **Blockers:** ...
+  - ✅ **Yesterday:** Completed Forgot Password feature and tested full authentication flow
+  - 🧵 **Today:** Prepare demo materials (implementation video + feature explanation). Update daily meeting logs for documentation.
+  - ‼️ **Blockers:** None
 
 </details>
 
 ---
 
 <details>
-<summary>🗒 <b>2025-10-04</b></summary>
+<summary>🗒 <b>2025-10-04</b> <b>1100-1110</b></summary>
+
+Recoder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** ...
@@ -55,16 +59,18 @@
   - ‼️ **Blockers:** ...
 
 - **쉬슈잔**
-  - ✅ **Yesterday:** ...
-  - 🧵 **Today:** ...
-  - ‼️ **Blockers:** ...
+  - ✅ **Yesterday:** Completed Firebase setup, create user, login and logout features 
+  - 🧵 **Today:** Implement Forgot Password (send password reset link) and tested full authentication flow
+  - ‼️ **Blockers:** None
 
 </details>
 
 ---
 
 <details>
-<summary>🗒 <b>2025-10-03</b></summary>
+<summary>🗒 <b>2025-10-03</b> <b>1000-1010</b></summary>
+
+Recoder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** ...
@@ -87,9 +93,9 @@
   - ‼️ **Blockers:** ...
 
 - **쉬슈잔**
-  - ✅ **Yesterday:** ...
-  - 🧵 **Today:** ...
-  - ‼️ **Blockers:** ...
+  - ✅ **Yesterday:** Set up Firebase project and initialized Authentication module
+  - 🧵 **Today:** Implement Create New User, Login and Logout functions
+  - ‼️ **Blockers:** None
 
 </details>
 
@@ -100,6 +106,8 @@
 Focus: Tool Setup and Development Kickoff
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
+
+Recoder: Jonghyuk Ahn
 
 - Discussed and finalized GitHub Management workflow -> use GitKraken for easier visualization and branching
 - Completed Wireframe (P4) and Class Diagram (P5)
@@ -119,6 +127,8 @@ Focus: Finalizing Design Deliverables & Preparing for Development
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 
+Recoder: ShuXian Chow
+
 - Reviewed and refined the User Story, Wireframe, and Class Diagram to ensure alignment across team members
 - Confirmed relationships between app components and verified feature consistency before coding
 
@@ -131,6 +141,8 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
+
+Recoder: Sehee Jang
 
 - Refined initial drafts together through team discussion
 - Transitioned from concept to structured design phase
@@ -145,6 +157,8 @@ Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 
+Recoder: Dongwan Ha
+
 - Continued working on User Story, Wireframe, and Class Diagrams
 
 </details>
@@ -157,6 +171,8 @@ Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 
+Recoder: SiOn Kang
+
 - Members shared ideas for User Story, Wireframe, and Class Diagrams
 
 </details>
@@ -168,6 +184,8 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 Focus: Initial discussion on app features
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
+
+Recoder: SiOn Kang
 
 - Clarified scope for upcoming deliverables:
   - User Story (P3)
