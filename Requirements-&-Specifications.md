@@ -120,6 +120,9 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 
 
 # 7. User Interface Requirements
-## UI Wireframe
+## 7.1 Workflow 
+<img width="1304" height="488" alt="KakaoTalk_Photo_2025-10-05-19-13-37" src="https://github.com/user-attachments/assets/618b6889-a122-40a4-b244-c8fb5ff61c05" />
+
+## 7.2 UI Wireframe
 <img width="1196" height="872" alt="Screenshot 2025-10-05 at 7 10 02 PM" src="https://github.com/user-attachments/assets/db601ef6-4ffb-4bf7-a4cc-883d77cc1d9f" />
 
