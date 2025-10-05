@@ -1,6 +1,6 @@
 
 <details open>
-<summary>🗒 <b>2025-10-05</b> <b>1800-1810</b> </summary>
+<summary>🗒 <b>2025-10-05</b> <b>18:00-18:10</b> </summary>
 
 Recoder: Sehee Jang
 
@@ -34,7 +34,7 @@ Recoder: Sehee Jang
 ---
 
 <details>
-<summary>🗒 <b>2025-10-04</b> <b>1100-1110</b></summary>
+<summary>🗒 <b>2025-10-04</b> <b>11:00-11:10</b></summary>
 
 Recoder: Dongwan Ha
 
@@ -68,7 +68,7 @@ Recoder: Dongwan Ha
 ---
 
 <details>
-<summary>🗒 <b>2025-10-03</b> <b>1000-1010</b></summary>
+<summary>🗒 <b>2025-10-03</b> <b>10:00-10:10</b></summary>
 
 Recoder: SiOn Kang
 
