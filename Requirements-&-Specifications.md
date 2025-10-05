@@ -1,5 +1,6 @@
 # 1. Document Revision History
-* v1 (2025-10-02) Added user story.
+* v1.1 (2025-10-05) Linked images with project assets
+* v1.0 (2025-10-02) Added user story.
 
 # 2. Project Abstract
 “Veato” is a group meal decision assistant that removes the friction of “what should we eat?” by separating hard constraints (allergies, dietary rules, budget caps) from soft preferences (cuisine, spice, heaviness, price sensitivity), filtering candidates by hard constraints first, and then ranking options with a weighted Borda + veto aggregation. The MVP focuses on menu/category (not venue) to maximize feasibility and minimize time-to-consensus for small groups (3–6). Core features include team creation/invites, Top-3 poll recommendations, one-tap voting with tie-breakers, meal logging with satisfaction check-ins, and explainability (“why was this suggested?”). 
@@ -121,8 +122,7 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 
 # 7. User Interface Requirements
 ## 7.1 Workflow 
-<img width="1304" height="488" alt="KakaoTalk_Photo_2025-10-05-19-13-37" src="https://github.com/user-attachments/assets/618b6889-a122-40a4-b244-c8fb5ff61c05" />
+![Workflow](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Workflow.png)
 
 ## 7.2 UI Wireframe
-<img width="1196" height="872" alt="Screenshot 2025-10-05 at 7 10 02 PM" src="https://github.com/user-attachments/assets/db601ef6-4ffb-4bf7-a4cc-883d77cc1d9f" />
-
+![UIwireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/UIwireframe.png)
