@@ -96,7 +96,7 @@
 ---
 
 <details open>
-<summary>🗒 <b>2025-10-02</b></summary>
+<summary>🗒 <b>2025-10-02</b> <b>15:15-15:25</b></summary>
 Focus: Tool Setup and Development Kickoff
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
@@ -114,7 +114,20 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 ---
 
 <details open>
-<summary>🗒 <b>2025-09-27</b></summary>
+<summary>🗒 <b>2025-09-30</b> <b>15:15-15:25</b></summary>
+Focus: Finalizing Design Deliverables & Preparing for Development
+
+Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
+
+- Reviewed and refined the User Story, Wireframe, and Class Diagram to ensure alignment across team members
+- Confirmed relationships between app components and verified feature consistency before coding
+
+</details>
+
+---
+
+<details open>
+<summary>🗒 <b>2025-09-27</b> <b>11:00-11:10</b></summary>
 Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
@@ -127,7 +140,7 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 ---
 
 <details open>
-<summary>🗒 <b>2025-09-26</b></summary>
+<summary>🗒 <b>2025-09-26</b> <b>12:00-12:10</b></summary>
 Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
@@ -139,7 +152,7 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 ---
 
 <details open>
-<summary>🗒 <b>2025-09-25</b></summary>
+<summary>🗒 <b>2025-09-25</b> <b>15:15-15:25</b></summary>
 Focus: Collaborative Design Phase
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
@@ -151,7 +164,7 @@ Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
 ---
 
 <details open>
-<summary>🗒 <b>2025-09-24</b></summary>
+<summary>🗒 <b>2025-09-24</b> <b>12:00-12:10</b></summary>
 Focus: Initial discussion on app features
 
 Members: SiOn Kang, Dongwan Ha, Sehee Jang, ShuXian Chow, Jonghyuk Ahn
