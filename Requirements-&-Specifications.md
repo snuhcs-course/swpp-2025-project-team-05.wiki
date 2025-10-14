@@ -111,6 +111,8 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 - Acceptance Criteria:  
 	Data is encrypted in storage and transit.  
 
+---
+
 ### VII. Team Management
 
 - Story:  
