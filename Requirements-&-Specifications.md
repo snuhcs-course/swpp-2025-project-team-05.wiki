@@ -111,6 +111,81 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 - Acceptance Criteria:  
 	Data is encrypted in storage and transit.  
 
+### VII. Team Management
+
+- Story:  
+  As a user, I want to view and manage the teams I belong to—switching between them when making meal decisions, and leaving teams I no longer participate in—so that my team list stays relevant and I only receive necessary notifications.
+
+- Acceptance Criteria:  
+  - **Team List**  
+    - “Team List” page shows all teams the user belongs to.  
+    - Most recently active team appears at the top.  
+    - Selecting a team displays its member list and recent sessions.  
+  - **Leaving a Team**  
+    - After leaving, the team no longer appears in the user’s list.  
+    - The user stops receiving notifications from that team.  
+    - The user no longer appears in that team’s member list.  
+    - The user can rejoin later via a standard invitation link.
+
+---
+
+### VIII. Member Directory (Within Team)
+
+- Story:  
+  As a team member, I want to view the list of all members in my team so that I know who is included in the recommendation session.
+
+- Acceptance Criteria:  
+  - Member list updates in real time as members join or leave.  
+  - Each member is identified by their username (and avatar if available).  
+
+---
+
+### IX. Session Participation Control
+
+- Story:  
+  As a team leader, I want to temporarily exclude members who are not joining today’s meal so that recommendations only reflect the actual participants.
+
+- Acceptance Criteria:  
+  - Before a session starts, the leader can toggle which members are included.  
+  - Only included members receive session-related notifications.  
+  - Excluded members do not affect candidate generation or voting.  
+
+---
+
+### X. Push Notifications (Future Feature)
+
+- Story:  
+  As a user, I want to receive push notifications when a recommendation session starts or when vote results are finalized so that I stay updated without opening the app.
+
+- Acceptance Criteria:  
+  - Notification is sent when a new session starts.  
+  - Notification is sent when the final menu is chosen.  
+  - Users can enable/disable these notifications in settings.  
+
+---
+
+### XI. Menu Explanations
+
+- Story:  
+  As a user, I want each recommended menu to include a short explanation (e.g., “matches 4/5 members’ preference”) so that I understand why it was suggested.
+
+- Acceptance Criteria:  
+  - Explanations highlight matching profile attributes (e.g., cuisine preference, spice level, budget).  
+  - Explanations appear alongside each option during voting and in the session summary.  
+  - Explanations never reveal sensitive individual data; only aggregated signals are shown.  
+
+---
+
+### XII. In-App Consensus View
+
+- Story:  
+  As a team member, I want to see the final recommended menu displayed in the app so that I can confirm the group’s decision at any time.
+
+- Acceptance Criteria:  
+  - The final chosen menu appears in the session summary page.  
+  - All team members can view the final result and the ranked list.  
+  - The outcome is stored for future reference and model updates.
+
 # 6. Non-functional Requirements:
 | Non-functional requirement | Details |
 |---|---|
