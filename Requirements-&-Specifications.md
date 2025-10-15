@@ -1,4 +1,5 @@
 # 1. Document Revision History
+* v1.2 (2025-10-14) Updated user story.
 * v1.1 (2025-10-05) Linked images with project assets
 * v1.0 (2025-10-02) Added user story.
 
