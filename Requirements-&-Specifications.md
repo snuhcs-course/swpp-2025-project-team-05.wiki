@@ -1,4 +1,5 @@
 # 1. Document Revision History
+* v1.3 (2025-10-19) Rewrote acceptance criteria in user story.
 * v1.2 (2025-10-14) Updated user story.
 * v1.1 (2025-10-05) Linked images with project assets
 * v1.0 (2025-10-02) Added user story.
@@ -27,167 +28,287 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 
 ### I. User Authentication
 
-- Story:  
-    As a new user, I want to create an account with an ID and password so that I can securely access and personalize my experience within the app.  
+**Story**  
+As a new user, I want to create an account with an ID and password so that I can securely access and personalize my experience.
 
-- Acceptance Criteria:  
-	- Account credentials are stored securely.  
-	- Users can log in and log out anytime.  
-	- Users can register and login using Kakao/Google account  
+**Acceptance Criteria**
+
+**AC-AUTH-01: Register with ID/PW (happy path)**  
+- **Given** an unauthenticated user on the register screen  
+- **When** they submit a unique `username` and a valid `password` (≥8 chars, includes letter and number)  
+- **Then** the server returns `201 Created` with a user id,  
+- **And** the client navigates to the main screen while storing an auth token in secure storage.
+
+**AC-AUTH-02: Register with duplicate username (error)**  
+- **Given** an unauthenticated user on the register screen  
+- **When** they submit a `username` that already exists  
+- **Then** the server returns `409 Conflict` with message “username taken”,  
+- **And** the register form highlights the `username` field.
+
+**AC-AUTH-03: Login (happy path)**  
+- **Given** a registered user on the login screen  
+- **When** they submit correct credentials  
+- **Then** the server returns `200 OK` with an auth token,  
+- **And** the client stores the token and shows the main screen.
+
+**AC-AUTH-04: Login (invalid credentials)**  
+- **Given** a registered user on the login screen  
+- **When** they submit an incorrect password  
+- **Then** the server returns `401 Unauthorized`  
+- **And** an inline error “incorrect ID or password” is shown.
+
+**AC-AUTH-05: Social login (Kakao/Google)**  
+- **Given** the login screen is displayed  
+- **When** the user taps “Continue with Kakao/Google” and completes the provider consent  
+- **Then** the app receives a provider token, exchanges it for an app auth token (`200 OK`),  
+- **And** proceeds as in AC-AUTH-03.
+
+**AC-AUTH-06: Logout**  
+- **Given** an authenticated session  
+- **When** the user taps “Logout”  
+- **Then** the auth token is cleared from secure storage,  
+- **And** the login screen is displayed.
+ 
 
 ---
 
 ### II. Smart Food Profile Setup (First Startup)
 
-- Story:  
-    As a user, I want to input my dietary restrictions, preferred cuisines, spice tolerance, budget, and meal timing/schedule when I first use the app so that the system can automatically generate menu recommendations that fit my lifestyle.  
-    
-- Acceptance Criteria:  
-	- Hard constraints (e.g., allergies, vegetarianism, halal) are always enforced and never violated.
-	- Soft constraints influence menu ranking but do not override hard constraints.
-	- Profile setup is divided into two parts:
-		1. Hard Constraints Setup: A straightforward step where users specify non-negotiable restrictions (e.g., allergies, diets).
-		    
-		2. Soft Constraints Setup:
-			- Users select preferred food categories (e.g., meat, fish, fast food, salads, etc.).
-			- From the selected categories, the system randomly presents ~10 menu items.
-			- Users rate each item as good, so-so, or bad, which initializes their preference profile.  
+**Story**  
+As a user, I want to input my restrictions and preferences on first use so that the system can generate suitable recommendations.
+
+**Acceptance Criteria**
+
+**AC-PROFILE-01: Two-step onboarding**  
+- **Given** a first-time user  
+- **When** they complete Step 1 “Hard Constraints” and Step 2 “Soft Preferences” in order  
+- **Then** onboarding is marked complete and a profile object is persisted locally and remotely.
+
+**AC-PROFILE-02: Hard constraints always enforced**  
+- **Given** a profile with `allergy=peanut` and `diet=vegetarian`  
+- **When** the server generates candidate menus  
+- **Then** no candidate includes peanuts or non-vegetarian items.
+
+**AC-PROFILE-03: Soft preferences affect ranking**  
+- **Given** a profile with `cuisine=Korean:high`, `spice=low`  
+- **When** candidates are ranked  
+- **Then** items matching `Korean` and `low spice` appear above non-matching items,  
+- **And** no soft preference can cause a hard constraint to be violated.
+
+**AC-PROFILE-04: Category sampling & rating initialization**  
+- **Given** the user selected ≥3 preferred categories  
+- **When** the system presents ~10 sample items uniformly from those categories  
+- **Then** the user can rate each as `good / so-so / bad`,  
+- **And** an initial preference vector is stored and used in the next recommendation.  
 
 ---
 
 ### III. Updating Food Profiles
 
-- Story:  
-    As a user, I want to view, update, or delete my food profile so that my changing preferences and restrictions are always reflected in group recommendations.  
+**Story**  
+As a user, I want to view and edit my food profile so that changes reflect in recommendations.
 
-- Acceptance Criteria:  
-	- Users can update constraints or preferences at any time.  
-	- Updates are immediately applied in the next recommendation session.  
+**Acceptance Criteria**
+
+**AC-PROFILE-UPDATE-01: Edit & immediate effect**  
+- **Given** an existing profile  
+- **When** the user updates any constraint or preference and taps “Save”  
+- **Then** the profile update is persisted (`200 OK`)  
+- **And** the next candidate generation uses the updated profile.
+
+**AC-PROFILE-UPDATE-02: Delete profile**  
+- **Given** an existing profile  
+- **When** the user taps “Delete Profile” and confirms  
+- **Then** local cache is cleared and the backend marks the profile as deleted,  
+- **And** onboarding is shown on next app open.
+
 
 ---
 
 ### IV. Voting Session & Team Recommendation
 
-- Story:  
-    As a team leader, I want to create a team (via invitation links) and start a voting session so that members can collaboratively vote on menus that satisfy everyone’s profiles and constraints.  
+**Story**  
+As a team leader, I want to create a team and run a voting session so that members can choose a menu that satisfies everyone.
 
-- Acceptance Criteria:  
-	- Team Setup
-		- Leader can set a team name and an optional password.  
-		- Invitation link allows members to join.
-	- Voting Session Flow
-		- Candidate Generation
-			- Server proposes 5 items using each member’s profile
-		- Veto Round (anonymous, 1 per user)
-			- Each user may veto exactly one item.
-			- If an item receives ≥1 veto, it is swapped out with the best next candidate.
-		- Locking the Final 5
-			- The 5 candidates are locked once either all members press “OK with this 5”, or a timer T expires (e.g, 15 seconds).
-		- Final Ranking Vote
-			- Each user selects their Top 2 items and server aggregates votes into a ranked list of the 5.
-		- Outcome & Logging
-			- Ranked list is displayed to all members.
-			- Leader selects the actual eaten item.
-			- Outcome is logged to update both team and individual preference models. 
+**Acceptance Criteria**
+
+**AC-VOTE-01: Team creation**  
+- **Given** an authenticated leader on “Create Team”  
+- **When** they enter a team name (non-empty) and optional password and submit  
+- **Then** the server returns `201 Created` with `team_id`  
+- **And** an invitation link is generated and shareable.
+
+**AC-VOTE-02: Join via invitation**  
+- **Given** a valid invitation link  
+- **When** a user opens it while authenticated  
+- **Then** the server adds the user to the team (`200 OK`)  
+- **And** the team appears in their Team List.
+
+**AC-VOTE-03: Candidate generation (5 items)**  
+- **Given** a team with N participants (N≥3) selected for today’s session  
+- **When** the leader taps “Start Session”  
+- **Then** the server proposes **5** candidates using each participant’s profile and hard constraints.
+
+**AC-VOTE-04: Veto round (1 per user, anonymous)**  
+- **Given** 5 candidates are visible  
+- **When** each participant optionally casts up to **1** veto  
+- **Then** any item with ≥1 veto is removed,  
+- **And** it is replaced by the next best candidate (respecting constraints) until **5** items are restored.
+
+**AC-VOTE-05: Locking the Final 5**  
+- **Given** the post-veto list of 5 candidates  
+- **When** all participants press “OK with this 5” **or** **T=15s** expires  
+- **Then** the 5 candidates are locked and move to final ranking.
+
+**AC-VOTE-06: Final ranking vote (Top-2)**  
+- **Given** the locked 5 candidates  
+- **When** each participant selects **Top-2** preferences  
+- **Then** the server aggregates them into a ranked list (weighted Borda + veto rule),  
+- **And** ties are broken by the documented tie-breaker (deterministic).
+
+**AC-VOTE-07: Outcome & logging**  
+- **Given** the ranked list is computed  
+- **When** the leader confirms the actually eaten item  
+- **Then** the result is shown to all members,  
+- **And** team/individual models are updated with the outcome log.
  
 ---
 
 ### V. Menu Logging
 
-- Story:  
-    As a user, I want to log my meals by searching for food and selecting its category/details so that I can keep a record of my eating habits without tedious manual input.  
+**Story**  
+As a user, I want to log meals quickly so that I can keep a simple record.
 
-- Acceptance Criteria:  
-	- Search query matches to known food categories (e.g., “치즈김밥” → “김밥”).  
-	- Users can add rating, notable ingredients or skip detailed entry.  
-	- Desserts and drinks are excluded from logging suggestions.
+**Acceptance Criteria**
 
----
+**AC-LOG-01: Category mapping**  
+- **Given** a free-text search like “치즈김밥”  
+- **When** the user logs it  
+- **Then** it maps to a known category (e.g., “김밥”) and stores both raw text and category.
 
-### VI. Secure Data Storage
+**AC-LOG-02: Optional details**  
+- **Given** the logging form  
+- **When** the user submits with or without rating/notes  
+- **Then** the entry is saved successfully in both cases.
 
-- Story:  
-    As a user, I want my account and profile data to be stored securely so that I can trust that my personal information is safe.  
+**AC-LOG-03: Exclude desserts/drinks from suggestions**  
+- **Given** the suggestion list  
+- **When** the user types a query  
+- **Then** dessert/drink items are not included in autosuggestions.
 
-- Acceptance Criteria:  
-	Data is encrypted in storage and transit.  
-
----
-
-### VII. Team Management
-
-- Story:  
-  As a user, I want to view and manage the teams I belong to—switching between them when making meal decisions, and leaving teams I no longer participate in—so that my team list stays relevant and I only receive necessary notifications.
-
-- Acceptance Criteria:  
-  - **Team List**  
-    - “Team List” page shows all teams the user belongs to.  
-    - Most recently active team appears at the top.  
-    - Selecting a team displays its member list and recent sessions.  
-  - **Leaving a Team**  
-    - After leaving, the team no longer appears in the user’s list.  
-    - The user stops receiving notifications from that team.  
-    - The user no longer appears in that team’s member list.  
-    - The user can rejoin later via a standard invitation link.
 
 ---
 
-### VIII. Member Directory (Within Team)
+### VI. Team Management
 
-- Story:  
-  As a team member, I want to view the list of all members in my team so that I know who is included in the recommendation session.
+**Story**  
+As a user, I want to manage the teams I belong to so that my list stays relevant.
 
-- Acceptance Criteria:  
-  - Member list updates in real time as members join or leave.  
-  - Each member is identified by their username (and avatar if available).  
+**Acceptance Criteria**
 
----
+**AC-TEAM-01: Team list ordering**  
+- **Given** the user belongs to multiple teams  
+- **When** the team list loads  
+- **Then** teams are sorted by **most recent activity** descending.
 
-### IX. Session Participation Control
+**AC-TEAM-02: View team details**  
+- **Given** the team list  
+- **When** the user selects a team  
+- **Then** member list and recent sessions are displayed.
 
-- Story:  
-  As a team leader, I want to temporarily exclude members who are not joining today’s meal so that recommendations only reflect the actual participants.
-
-- Acceptance Criteria:  
-  - Before a session starts, the leader can toggle which members are included.  
-  - Only included members receive session-related notifications.  
-  - Excluded members do not affect candidate generation or voting.  
-
----
-
-### X. Push Notifications (Future Feature)
-
-- Story:  
-  As a user, I want to receive push notifications when a recommendation session starts or when vote results are finalized so that I stay updated without opening the app.
-
-- Acceptance Criteria:  
-  - Notification is sent when a new session starts.  
-  - Notification is sent when the final menu is chosen.  
-  - Users can enable/disable these notifications in settings.  
+**AC-TEAM-03: Leave team**  
+- **Given** the user is a member of team X  
+- **When** they choose “Leave Team” and confirm  
+- **Then** team X disappears from their list, notifications stop, and they no longer appear in X’s member list,  
+- **And** they can rejoin later via a valid invitation.
 
 ---
 
-### XI. Menu Explanations
+### VII. Member Directory (Within Team)
 
-- Story:  
-  As a user, I want each recommended menu to include a short explanation (e.g., “matches 4/5 members’ preference”) so that I understand why it was suggested.
+**Story**  
+As a team member, I want to see who is in my team.
 
-- Acceptance Criteria:  
-  - Explanations highlight matching profile attributes (e.g., cuisine preference, spice level, budget).  
-  - Explanations appear alongside each option during voting and in the session summary.  
-  - Explanations never reveal sensitive individual data; only aggregated signals are shown.  
+**Acceptance Criteria**
+
+**AC-MEMBER-01: Real-time updates**  
+- **Given** the member directory view  
+- **When** a member joins or leaves  
+- **Then** the list updates within **3 seconds**.
+
+**AC-MEMBER-02: Identity display**  
+- **Given** the member directory view  
+- **When** it renders  
+- **Then** each member shows `username` and avatar (if available).
 
 ---
 
-### XII. In-App Consensus View
+### VIII. Session Participation Control
 
-- Story:  
-  As a team member, I want to see the final recommended menu displayed in the app so that I can confirm the group’s decision at any time.
+**Story**  
+As a leader, I want to exclude non-participants from today’s session.
 
-- Acceptance Criteria:  
-  - The final chosen menu appears in the session summary page.  
-  - All team members can view the final result and the ranked list.  
-  - The outcome is stored for future reference and model updates.
+**Acceptance Criteria**
+
+**AC-PARTICIPANT-01: Toggle participants**  
+- **Given** the pre-session screen  
+- **When** the leader toggles a member to “excluded”  
+- **Then** that member does not receive session notifications,  
+- **And** they are excluded from candidate generation and voting tallies.
+
+---
+
+### IX. Push Notifications (Future Feature)
+
+**Story**  
+As a user, I want push alerts for session start and finalization.
+
+**Acceptance Criteria**
+
+**AC-PUSH-01: Session start**  
+- **Given** a user has notifications enabled  
+- **When** a team they belong to starts a session  
+- **Then** they receive a push notification.
+
+**AC-PUSH-02: Final result**  
+- **Given** notifications enabled  
+- **When** a session ends with a chosen menu  
+- **Then** they receive a push notification with the result.
+
+**AC-PUSH-03: Settings**  
+- **Given** app settings  
+- **When** the user disables notifications  
+- **Then** no push is delivered thereafter. 
+
+---
+
+### X. Menu Explanations
+
+**Story**  
+As a user, I want explanations for recommendations.
+
+**Acceptance Criteria**
+
+**AC-EXPLAIN-01: Show aggregated reasons**  
+- **Given** a recommended item in list or detail  
+- **When** explanations are displayed  
+- **Then** they highlight matched attributes (e.g., “4/5 prefer Korean; fits budget”),  
+- **And** no individual’s sensitive data is shown.
+
+---
+
+### XI. In-App Consensus View
+
+**Story**  
+As a team member, I want to see the final choice and ranking later.
+
+**Acceptance Criteria**
+
+**AC-CONSENSUS-01: Summary page**  
+- **Given** a finished session  
+- **When** any member opens the session summary  
+- **Then** the final chosen item and the full ranked list are displayed,  
+- **And** the outcome persists for later review and model updates.
 
 # 6. Non-functional Requirements:
 | Non-functional requirement | Details |
