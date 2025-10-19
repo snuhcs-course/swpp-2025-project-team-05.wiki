@@ -30,7 +30,7 @@ The frontend (Android) communicates with the backend (Django REST API) via HTTP 
 
 ## Class Diagrams and Data Models
 
-### **2. User Authentication Module**
+### **1. User Authentication Module**
 Handles user registration, login, and session management.
 
 ![Login UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture1.png)
@@ -48,7 +48,7 @@ Handles user registration, login, and session management.
 
 ---
 
-### **3. User Profile & Onboarding Flow**
+### **2. User Profile & Onboarding Flow**
 Responsible for collecting and managing user preferences (dietary, budget, cuisine, etc.).
 
 ![Onboarding UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture2.png) | ![UserProfile Repository UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture3.png) | ![UserProfile Model UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture4.png)
@@ -69,7 +69,7 @@ Responsible for collecting and managing user preferences (dietary, budget, cuisi
 
 ---
 
-### **4. Team & Menu Recommendation Module**
+### **3. Team & Menu Recommendation Module**
 Supports team creation, history tracking, and collaborative menu voting.
 
 | ![Team UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture5.png) | ![Voting Session UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture6.png) |
