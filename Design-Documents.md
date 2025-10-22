@@ -30,10 +30,10 @@ The frontend (Android) communicates with the backend (Django REST API) via HTTP 
 
 ## Class Diagrams and Data Models
 
-### **1. User Authentication Module**
-Handles user registration, login, and session management.
+### **1. User Authentication & Onboarding Module**
+Handles user registration, login, onboarding status checking, and session management through Firebase Authentication and Firestore.
 
-![Login UML](https://github.com/user-attachments/assets/9b0bb777-db9c-428b-b934-3d8e3c39b279)
+<img src="https://github.com/user-attachments/assets/9b0bb777-db9c-428b-b934-3d8e3c39b279" width="400" height="400">
 
 #### **Key Classes**
 - `LoginActivity`, `RegisterActivity`, `MainActivity`, `OnboardingActivity`
