@@ -33,18 +33,19 @@ The frontend (Android) communicates with the backend (Django REST API) via HTTP 
 ### **1. User Authentication Module**
 Handles user registration, login, and session management.
 
-![Login UML](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Picture1.png)
+![Login UML](https://github.com/user-attachments/assets/9b0bb777-db9c-428b-b934-3d8e3c39b279)
 
 #### **Key Classes**
-- `LoginActivity`, `RegisterActivity`, `MainActivity`
+- `LoginActivity`, `RegisterActivity`, `MainActivity`, `OnboardingActivity`
 - `User`, `UsernameIndex`
   
 **Responsibilities**
-- `LoginActivity`: Handles authentication, navigation to registration, and session handling.
-- `RegisterActivity`: Creates new user accounts and assigns usernames.
-- `MainActivity`: Redirects to main screen after login.
-- `User`: Represents stored user data in Backend.
-- `UsernameIndex`: Maps username to unique user ID.
+- `LoginActivity`: Handles user authentication, password reset, and navigation to registration, onboarding, or main screens based on Firestore user status.
+- `RegisterActivity`: Manages new account creation and stores user data in Firestore.
+- `OnboardingActivity`: Guides first-time users through setup and updates `onboardingCompleted` status.
+- `MainActivity`: Displays the main interface after login or onboarding; manages logout flow.
+- `User`: Represents user profile data in Firestore, including onboarding status.
+- `UsernameIndex`: Maps each username to a unique uid for identification.
 
 ---
 
