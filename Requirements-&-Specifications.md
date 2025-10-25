@@ -57,9 +57,9 @@ As a new user, I want to create an account with an ID and password so that I can
 - **Then** the server returns `401 Unauthorized`  
 - **And** an inline error “incorrect ID or password” is shown.
 
-**AC-AUTH-05: Social login (Kakao/Google)**  
+**AC-AUTH-05: Social login (Google)**  
 - **Given** the login screen is displayed  
-- **When** the user taps “Continue with Kakao/Google” and completes the provider consent  
+- **When** the user taps “Continue with Google” and completes the provider consent  
 - **Then** the app receives a provider token, exchanges it for an app auth token (`200 OK`),  
 - **And** proceeds as in AC-AUTH-03.
 
