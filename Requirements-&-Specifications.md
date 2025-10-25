@@ -5,7 +5,7 @@
 * v1.0 (2025-10-02) Added user story.
 
 # 2. Project Abstract
-“Veato” is a group meal decision assistant that removes the friction of “what should we eat?” by separating hard constraints (allergies, dietary rules, budget caps) from soft preferences (cuisine, spice, heaviness, price sensitivity), filtering candidates by hard constraints first, and then ranking options with a weighted Borda + veto aggregation. The MVP focuses on menu/category (not venue) to maximize feasibility and minimize time-to-consensus for small groups (3–6). Core features include team creation/invites, Top-3 poll recommendations, one-tap voting with tie-breakers, meal logging with satisfaction check-ins, and explainability (“why was this suggested?”). 
+“Veato” is a group meal decision assistant that removes the friction of “what should we eat?” by separating hard constraints (allergies, dietary rules, budget caps) from soft preferences (cuisine, spice, heaviness, price sensitivity), filtering candidates by hard constraints first, and then ranking options with a weighted Borda + veto aggregation. The MVP focuses on menu/category (not venue) to maximize feasibility and minimize time-to-consensus for small groups (3–6). Core features include team creation/invites, Top-5 poll recommendations, one-tap voting with tie-breakers, meal logging with satisfaction check-ins, and explainability (“why was this suggested?”). 
 
 
 # 3. Customer
@@ -17,7 +17,7 @@ Primary users are small groups (friends, classmates, clubs, teams, families) tha
 | Constraint-first filtering (allergy/budget veto)    | Limited              | None          | **Yes**              |
 | Soft-preference aggregation (weighted Borda + veto) | No                   | No            | **Yes**              |
 | Team creation & invite link/code                    | Some                 | Yes           | **Yes**              |
-| Top-3 auto-proposal for polls                       | No                   | No            | **Yes**              |
+| Top-5 auto-proposal for polls                       | No                   | No            | **Yes**              |
 | Explainability (“why this?”)                        | Rare                 | No            | **Yes**              |
 | Learning from logs (online updates)                 | Rare                 | No            | **Yes**              |
 | Privacy controls (hide items, delete/export)        | Varies               | No            | **Yes**              |
@@ -313,7 +313,7 @@ As a team member, I want to see the final choice and ranking later.
 # 6. Non-functional Requirements:
 | Non-functional requirement | Details |
 |---|---|
-| Performance | The system should return a Top-3 recommendation and render poll UIs quickly, with typical group decisions completed within about 2 minutes for teams of up to five members. |
+| Performance | The system should return a Top-5 recommendation and render poll UIs quickly, with typical group decisions completed within about 2 minutes for teams of up to five members. |
 | Reliability & availability | Poll creation, voting, and notifications should be idempotent and resilient to retries. |
 | Usability & accessibility | Interactions should be one-tap where possible with clear “why” explanations, readable text, and accessible labels and touch targets that meet common mobile accessibility guidelines. |
 | Design consistency | Screens should follow consistent patterns for polling and explanations, use a shared component library, and avoid visual drift across views and releases. |
