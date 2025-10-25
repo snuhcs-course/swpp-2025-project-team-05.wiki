@@ -1,6 +1,7 @@
 ##  Document Revision History
 | Version | Date | Author(s) | Key Updates |
 |----------|------|------------|--------------|
+| 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Update system architecture, class diagrams |
 | 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
 | 1.0 | Oct 1 2025 | 강시온 | Initial version: Added template |
 
@@ -10,22 +11,27 @@
 
 ### **1. High-Level Architecture**
 
-Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **External Storage**, and **AI module**.  
-The frontend (Android) communicates with the backend (Django REST API) via HTTP using **Retrofit**, while the backend runs on **Amazon EC2**, stores data in **MySQL**, and integrates with **Amazon S3** and **PyTorch-based AI** for model inference.
+Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **Firebase**, and **AI Recommendation module**.  
+The **frontend (Android)** communicates with the **Flask/FastAPI backend** hosted on **Render** via **Retrofit (HTTP/JSON)**. The **backend** retrieves and stores user and team data in **Firebase**, and integrates with a **prompt-based LLM (Gemini/GPT)** combined with a **Food Database**.
 
-![System Architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Architecture_.png)
+When users start voting, team constraints are sent to the backend, which generates a prompt for the LLM to produce **12–15 menu suggestions**. The top 5 are displayed in the app for team voting and veto actions.
+![High-Level Architecture](https://github.com/user-attachments/assets/4e9c09d5-942d-405c-bedf-18cbc1b986b6)
+***
 
 #### **External Libraries**
 - **Frontend (Android)**
   - Kotlin
-  - Retrofit (network communication)
+  - Retrofit (For REST API communication between frontend and backend)
+  - Firebase Auth & Firestore SDK (For Data Management)
   - Glide (Optional: TBD)
-- **Backend (Django)**
-  - Django REST Framework
-  - MySQL Connector
-  - AWS S3
-  - PyTorch (AI inference)
-
+- **Backend (Flask/FastAPI on Render)**
+  - Flask / FastAPI 
+  - Firebase Admin SDK 
+  - Requests / HTTPX (For making LLM API calls (Gemini / GPT))
+  - Pydantic / JSON Libraries (For structured data validation and response formatting)
+- **AI Recommendation Module**
+  - Gemini / GPT API (For prompt-based food recommendation generation)
+  - Custom Food Database 
 ---
 
 ## Class Diagrams and Data Models
