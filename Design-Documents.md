@@ -159,11 +159,11 @@ This section defines how coverage is measured and verified:
 ### a. Unit Testing
 <img width="600" height="400" alt="Unit Testing Coverage" src="https://github.com/user-attachments/assets/2abe937b-88f3-49b9-8788-e0cab147f3fb" />
 
-- Location: app/src/test/java
-- Frameworks: JUnit 4, Mockito, Kotlin Coroutines Test, Truth
-- Purpose:
+- **Location**: app/src/test/java
+- **Frameworks**: JUnit 4, Mockito, Kotlin Coroutines Test, Truth
+- **Purpose**:
   To verify the logical correctness of ViewModel and repository components in isolation, without relying on Firebase or UI layers.
-- Main Focus:
+- **Main Focus**:
   - Validate data flow and business logic inside the Model and ViewModel layers.
   - Ensure correctness of authentication, input validation, and repository behavior.
   - Mock external dependencies such as FirebaseAuth and Firestore using Mockito.
@@ -171,17 +171,15 @@ This section defines how coverage is measured and verified:
 ### b. Integration Testing (Android Instrumented Tests)
 <img width="600" height="400" alt="Integration Test" src="https://github.com/user-attachments/assets/53a1387c-b73b-43f0-bfa9-be4e759e4954" />
 
-- Location: app/src/androidTest/java
-- Frameworks: AndroidJUnit4, Espresso, Firebase Test SDK
-- Purpose:
+- **Location**: app/src/androidTest/java
+- **Frameworks**: AndroidJUnit4, Espresso, Firebase Test SDK
+- **Purpose**:
   Integration testing validates real interactions between components — from ViewModels and Activities to Firestore and Authentication — on an emulator or real device.
-- Main Focus:
+- **Main Focus**:
   - Ensure smooth end-to-end communication between frontend and backend.
   - Verify that UI actions trigger correct data operations and Firestore updates.  
   - Confirm that user authentication, profile saving, and team workflows behave correctly in real runtime environments.
  
-
-
 
 ### **Acceptance Testing**
 
