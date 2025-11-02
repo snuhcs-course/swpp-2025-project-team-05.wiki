@@ -142,7 +142,7 @@ This section defines how coverage is measured and verified:
 | Team Member | Main Responsibility | Test Focus | 
 |------------|-----------------------|---------------|
 | PM | Oversees testing plan execution, monitors coverage report results | Integration / UI flows, coverage tracking |  
-| Frontend Dev | Implement unit & integration tests for ViewModel and UI screens / Espresso UI tests, ViewModel logic | 
+| Frontend Dev | Implement unit & integration tests for ViewModel and UI screens | Espresso UI tests, ViewModel logic | 
 | Backend Dev | Write Flask unit tests for poll API and LLM recommendation module | Pytest unit tests for server.py |
 | All Members | Maintain tests for assigned features before merge | Regression testing of previous features |
 
