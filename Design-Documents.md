@@ -1,6 +1,7 @@
 ##  Document Revision History
 | Version | Date | Author(s) | Key Updates |
 |----------|------|------------|--------------|
+| 1.3 | Nov 02 2025 | 쉬슈잔 | Initial version: Update system architecture, Testing Plan |
 | 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Update system architecture, class diagrams |
 | 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
 | 1.0 | Oct 1 2025 | 강시온 | Initial version: Added template |
@@ -11,11 +12,11 @@
 
 ### **1. High-Level Architecture**
 
-Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **Firebase**, and **AI Recommendation module**.  
-The **frontend (Android)** communicates with the **Flask/FastAPI backend** hosted on **Render** via **Retrofit (HTTP/JSON)**. The **backend** retrieves and stores user and team data in **Firebase**, and integrates with a **prompt-based LLM (Gemini/GPT)** combined with a **Food Database**.
+Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **Firebase**, and **AI Recommendation Layer**.  
+The **Frontend (Android)** communicates with the **Flask REST API** hosted on **Render** via **Retrofit (HTTP/JSON)**. The **Backend** handles token-based authentication, retrieves and stores user and team data in **Firebase Firestore**, and manages real-time poll synchronization between users.
 
-When users start voting, team constraints are sent to the backend, which generates a prompt for the LLM to produce **12–15 menu suggestions**. The top 5 are displayed in the app for team voting and veto actions.
-![High-Level Architecture](https://github.com/user-attachments/assets/4e9c09d5-942d-405c-bedf-18cbc1b986b6)
+When a team starts a meal poll, the **Backend** calls the **AI Recommendation Layer**, which consists of a **Food Database** and a **Prompt-based LLM (OpenAI)**. The LLM receives team constraints (dietary restrictions, allergies, preferences) and generates ranked menu recommendations. The backend then returns the **Top 5 menus** to the Android app, where users can view, vote, or veto the results.
+![High Level System Architecture](https://github.com/user-attachments/assets/1bcba583-9302-4bc8-9a28-6d1e87fbb17b)
 ***
 
 #### **External Libraries**
@@ -24,14 +25,14 @@ When users start voting, team constraints are sent to the backend, which generat
   - Retrofit (For REST API communication between frontend and backend)
   - Firebase Auth & Firestore SDK (For Data Management)
   - Glide (Optional: TBD)
-- **Backend (Flask/FastAPI on Render)**
-  - Flask / FastAPI 
+- **Backend (Flask on Render)**
+  - Flask REST API (hosted on Render) 
   - Firebase Admin SDK 
-  - Requests / HTTPX (For making LLM API calls (Gemini / GPT))
+  - Requests / HTTPX (For making LLM API calls (GPT))
   - Pydantic / JSON Libraries (For structured data validation and response formatting)
 - **AI Recommendation Module**
-  - Gemini / GPT API (For prompt-based food recommendation generation)
-  - Custom Food Database 
+  - Food Database 
+  - OpenAI / Gemini Prompt-based LLM (Generates ranked food recommendations from team constraints)
 ---
 
 ## Class Diagrams and Data Models
