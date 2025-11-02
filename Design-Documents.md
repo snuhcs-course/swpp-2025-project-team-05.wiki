@@ -125,7 +125,7 @@ Our project follows the **MVVM (Model–View–ViewModel)** architecture across 
 This section defines how coverage is measured and verified:
 - Statement coverage (C₀): target ≥ 85 %.
 - Branch coverage (C₁): aim ≥ 70 % for ViewModel logic.
-- Automated measurement: Android Studio → “Run with Coverage” → generate JaCoCo HTML report.
+- Automated measurement: Run tests with coverage in Android Studio (Run > Run with Coverage) to generate a JaCoCo HTML report.
 - Test sources:
   - **app/src/test/java** → local unit tests (Model, ViewModel)
   - **app/src/androidTest/java** → instrumented integration tests (View, Navigation)
