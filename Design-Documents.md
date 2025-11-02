@@ -117,11 +117,12 @@ Our project follows the **MVVM (Model–View–ViewModel)** architecture across 
 | Layer | Responsibility | Framework | Goal | Coverage |
 |------------|---------------|---------------|------------------|------|
 | Model | Handles business logic and data operations (e.g., Firestore, repository, data models) | JUnit 4 |  Validate data flow, repository logic, and computation correctness | ≥ 85% |
-| ViewModel | Manages UI state, event handling, and connects View ↔ Model | Mockito + Kotlin Coroutines Test | Verify LiveData / StateFlow updates, repository interaction, and logic branching | ≥ 80% |
+| ViewModel | Manages UI state, event handling, and connects View ↔ Model | JUnit 4 + Mockito + Kotlin Coroutines Test | Verify LiveData / StateFlow updates, repository interaction, and logic branching | ≥ 80% |
 | View (UI Layer) | Jetpack Compose screens and navigation components | Integration Tests (Espresso) | Confirm correct display of UI elements, user interactions, and navigation between screens | ≥ 80% |
 | System Integration | Cross-component behavior (e.g., authentication + Firestore + navigation) | Instrumentation Tests | Ensure fragments/activities and backend communicate correctly on real devices | ≥ 70% |
 
 ### 2. Test Coverage Strategy
+This section defines how coverage is measured and verified:
 - Statement coverage (C₀): target ≥ 85 %.
 - Branch coverage (C₁): aim ≥ 70 % for ViewModel logic.
 - Automated measurement: Android Studio → “Run with Coverage” → generate JaCoCo HTML report.
