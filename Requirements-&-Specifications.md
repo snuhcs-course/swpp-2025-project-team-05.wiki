@@ -1,4 +1,5 @@
 # 1. Document Revision History
+* v1.4 (2025-11-02) Updated UI Wireframe
 * v1.3 (2025-10-19) Rewrote acceptance criteria in user story.
 * v1.2 (2025-10-14) Updated user story.
 * v1.1 (2025-10-05) Linked images with project assets
@@ -324,4 +325,4 @@ As a team member, I want to see the final choice and ranking later.
 ![Workflow](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Workflow.png)
 
 ## 7.2 UI Wireframe
-![UIwireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/UIwireframe.png)
+![UI Wireframe](https://github.com/user-attachments/assets/0acca512-3a0b-4694-b260-99691bee7b5e)
