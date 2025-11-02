@@ -110,16 +110,49 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 ---
 
-## Testing Plan (Iteration 3+: TBD)
+## Testing Plan
+### 1. Architecture & Testing Goal
+Our project follows the **MVVM (Model–View–ViewModel)** architecture across the Android client, with a Python Flask backend service. Our testing goal is to verify correctness, robustness, and integration of each layer — from Firebase Firestore logic to the UI voting flow — while maintaining ≥ 85 % statement coverage.
 
-### **Unit & Integration Testing**
+| Layer | Responsibility | Framework | Goal | Coverage |
+|------------|---------------|---------------|------------------|------|
+| Model | Handles business logic and data operations (e.g., Firestore, repository, data models) | JUnit 4 |  Validate data flow, repository logic, and computation correctness | ≥ 85% |
+| ViewModel | Manages UI state, event handling, and connects View ↔ Model | Mockito + Kotlin Coroutines Test | Verify LiveData / StateFlow updates, repository interaction, and logic branching | ≥ 80% |
+| View (UI Layer) | Jetpack Compose screens and navigation components | Integration Tests (Espresso) | Confirm correct display of UI elements, user interactions, and navigation between screens | ≥ 80% |
+| System Integration | Cross-component behavior (e.g., authentication + Firestore + navigation) | Instrumentation Tests | Ensure fragments/activities and backend communicate correctly on real devices | ≥ 70% |
 
-| Component | Framework | Coverage Goal |
-|------------|------------|----------------|
-| ViewModel (MVVM) | JUnit, Mockito | ≥ 80% |
-| Repository Layer | JUnit, MockK | ≥ 80% |
-| Django Backend APIs | Pytest | ≥ 75% |
-| Database (MySQL) | Django TestCase | ≥ 70% |
+### 2. Test Coverage Strategy
+- Statement coverage (C₀): target ≥ 85 %.
+- Branch coverage (C₁): aim ≥ 70 % for ViewModel logic.
+- Automated measurement: Android Studio → “Run with Coverage” → generate JaCoCo HTML report.
+- Test sources:
+  - **app/src/test/java** → local unit tests (Model, ViewModel)
+  - **app/src/androidTest/java** → instrumented integration tests (View, Navigation)
+
+### 3. Test Execution Schedule
+| Phase | When Tests Run | Scope | 
+|------------|-----------------------|----------------------|
+| Development | Every commit (before push) | Local JUnit tests must pass before new code is pushed |  
+| Before Pull Request Merge | Upon PM approval / PR review | Run all unit + integration tests with coverage report | 
+| CI Pipeline | On each PR build | Build verification and instrumented tests execution |
+| Pre-Demo Release | After feature freeze | Full test suite + coverage snapshot attached to Iteration 3 submission |
+
+### 4. Roles & Responsibilities
+| Team Member | Main Responsibility | Test Focus | 
+|------------|-----------------------|---------------|
+| PM | Oversees testing plan execution, monitors coverage report results | Integration / UI flows, coverage tracking |  
+| Frontend Dev | Implement unit & integration tests for ViewModel and UI screens / Espresso UI tests, ViewModel logic | 
+| Backend Dev | Write Flask unit tests for poll API and LLM recommendation module | Pytest unit tests for server.py |
+| All Members | Maintain tests for assigned features before merge | Regression testing of previous features |
+
+### 5. Tools & Frameworks
+- JUnit 4: Unit testing framework
+- Mockito + mockito-kotlin: Mocking dependencies
+- Kotlin Coroutines Test: Verify suspend functions
+- Espresso: UI & navigation integration tests
+- Truth / Hamcrest: Assertions
+- JaCoCo: Coverage report generation
+- Pytest: Validate API routes and response handling
 
 ### **Acceptance Testing**
 
