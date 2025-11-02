@@ -155,6 +155,26 @@ This section defines how coverage is measured and verified:
 - JaCoCo: Coverage report generation
 - Pytest: Validate API routes and response handling
 
+### 6. Results
+### a. Unit Testing
+- Location: app/src/test/java
+- Frameworks: JUnit 4, Mockito, Kotlin Coroutines Test, Truth
+- Purpose:
+  To verify the logical correctness of ViewModel and repository components in isolation, without relying on Firebase or UI layers.
+- Main Focus:
+  - Validate data flow and business logic inside the Model and ViewModel layers.
+  - Ensure correctness of authentication, input validation, and repository behavior.
+  - Mock external dependencies such as FirebaseAuth and Firestore using Mockito.
+
+### b. Integration Testing (Android Instrumented Tests)
+- Location: app/src/androidTest/java
+- Frameworks: AndroidJUnit4, Espresso, Firebase Test SDK
+- Purpose:
+  Integration testing validates real interactions between components — from ViewModels and Activities to Firestore and Authentication — on an emulator or real device.
+ 
+
+
+
 ### **Acceptance Testing**
 
 | # | User Story | Expected Result |
