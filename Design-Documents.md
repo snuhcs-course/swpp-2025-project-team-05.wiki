@@ -1,6 +1,7 @@
 ##  Document Revision History
 | Version | Date | Author(s) | Key Updates |
 |----------|------|------------|--------------|
+| 1.4 | Nov 16 2025 | 안종혁 | Update DB Schema |
 | 1.3 | Nov 02 2025 | 쉬슈잔 | Initial version: Update system architecture, Testing Plan |
 | 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Update system architecture, class diagrams |
 | 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
@@ -98,15 +99,68 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 ---
 
-## Database Model (ER Overview)
+## Database Model Schema
 
-| Entity | Attributes | Relationships |
-|--------|-------------|----------------|
-| **User** | userID, username, credentials | Has many Teams, Ballots |
-| **Team** | teamID, teamName, members | Has many TeamMenuHistory |
-| **TeamMenuHistory** | teamID, menuName, timestamp | Linked to Team and Users |
-| **UserProfile** | userID, constraints, preferences | Has one HardConstraints, one SoftPreferences |
-| **Ballot** | ballotID, votes, result | Linked to Candidate and VoteResult |
+### `users` Collection — Schema
+
+| Field                 | Type              | Description |
+|-----------------------|-------------------|-------------|
+| `uid`                 | string            | User ID (same as document ID) |
+| `username`            | string            | User’s name |
+| `fullName`            | string            | User’s full name |
+| `email`               | string            | Email address |
+| `createdAt`           | Timestamp         | Account creation time |
+| `lastUpdated`         | Timestamp         | Last profile update time |
+| `onboardingCompleted` | boolean           | Whether onboarding is completed |
+| `allergies`           | string[]          | List of allergies |
+| `avoidIngredients`    | string[]          | Ingredients the user avoids |
+| `dietaryRestrictions` | string[]          | Dietary restrictions (e.g., VEGAN) |
+| `favoriteCuisines`    | string[]          | Preferred cuisine types |
+| `mealTypePreferences` | string[]          | Preferred meal types |
+| `portionPreference`   | string            | Portion size preference (e.g., MEDIUM) |
+| `spiceTolerance`      | string            | Spice tolerance level (e.g., MEDIUM) |
+
+### `usernames` Collection — Schema
+
+| Field   | Type   | Description                        |
+|---------|--------|------------------------------------|
+| `uid`   | string | The user ID that owns this username |
+
+### `teams` Collection — Schema
+
+| Field               | Type            | Description                          |
+|---------------------|-----------------|--------------------------------------|
+| `id`                | string          | Team ID (same asdocument ID)         |
+| `name`              | string          | Team name                             |
+| `leaderId`          | string          | Leader user ID                        |
+| `members`           | string[]        | Member user ID list                   |
+| `createdAt`         | Timestamp       | Creation time                         |
+| `currentlyOpenPoll` | string / null   | Currently open poll ID                |
+| `lastMealPoll`      | string          | Last poll result (food name)          |
+| `lastMenu`          | string          | Last selected menu                    |
+| `occasionType`      | string          | Type of occasion                      |
+
+### `polls` Collection — Schema
+
+| Field               | Type                 | Description |
+|---------------------|----------------------|-------------|
+| `teamId`            | string               | ID of the team that owns this poll |
+| `teamName`          | string               | Team name |
+| `pollTitle`         | string               | Title of the poll |
+| `duration`          | number               | Duration of the poll (minutes) |
+| `startedTime`       | Timestamp            | Time when the poll started |
+| `status`            | string               | Poll status |
+| `phase`             | string               | Current phase |
+| `allCandidates`     | object[]             | all candidates |
+| `candidates`        | string[]             | candidates |
+| `phase1Votes`       | map<string,string[]> | Map of userId → chosen candidates (Phase 1) |
+| `phase2Candidates`  | string[]             | Candidates that proceed to Phase 2 |
+| `phase2Votes`       | map<string,string[]> | Map of userId → chosen candidates (Phase 2) |
+| `visibleCandidates` | string[]             | Candidates currently shown to users |
+| `lockedInUsers`     | string[]             | Users who cannot change their vote |
+| `resultRanking`     | string[]             | Final ranking of candidates |
+| `votes`             | map<string,string[]> | Legacy/general vote map (if used) |
+
 
 ---
 
