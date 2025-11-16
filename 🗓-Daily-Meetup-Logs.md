@@ -1,9 +1,43 @@
+<details open>
+<summary>🗒 <b>2025-11-16</b> <b>18:00-18:10</b> </summary>
+Focus: Final Day & Preparation
+
+Recoder: Jonghyuk Ahn
+
+- **장세희**
+  - ✅ **Yesterday:** Final testing of voting flow end-to-end, prepare demo demo materials
+  - 🧵 **Today:** Update Git Wiki
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Review and update team management documentation, prepare demo summary
+  - 🧵 **Today:** Final LLM refinement for iteration 4 
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Final integration testing for team features, prepare demo materials
+  - 🧵 **Today:** Final LLM refinement for iteration 4 
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Finalize demo deliverables, coordinate demo preparation, review all features for completeness
+  - 🧵 **Today:** Update Git Wiki
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Final backend deployment verification, prepare API documentation updates
+  - 🧵 **Today:** Small fix on Food Database (Refined meal_type)
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
 
 <details open>
 <summary>🗒 <b>2025-11-15</b> <b>18:00-18:10</b> </summary>
 Focus: Final Day & Preparation
 
-Recoder: ShuXian Chow (PM)
+Recoder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed voting session UI refinements and tested veto round functionality
@@ -343,7 +377,7 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-11-05</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow (PM)
+Recoder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Continued voting session ViewModel development and designed voting UI structure
