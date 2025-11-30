@@ -197,8 +197,26 @@ As a user, I want to create a team and manage members and basic team settings.
 
 
 # 7. User Interface Requirements
-## 7.1 Workflow 
-![Workflow](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/Workflow.png)
+## 7.1 Views
 
-## 7.2 UI Wireframe
-![UI Wireframe](https://github.com/user-attachments/assets/0acca512-3a0b-4694-b260-99691bee7b5e)
+
+### User Auth
+---
+
+### Startup
+---
+
+### Team Creation
+---
+
+### Team Management
+---
+
+### My Profile Page
+---
+
+### My Preferences Page
+---
+
+### Voting Session
+---
