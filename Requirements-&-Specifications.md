@@ -1,9 +1,10 @@
 # 1. Document Revision History
-* v1.4 (2025-11-02) Updated UI Wireframe
-* v1.3 (2025-10-19) Rewrote acceptance criteria in user story.
-* v1.2 (2025-10-14) Updated user story.
+* v1.0 (2025-10-02) Added User Story.
 * v1.1 (2025-10-05) Linked images with project assets
-* v1.0 (2025-10-02) Added user story.
+* v1.2 (2025-10-14) Updated user story.
+* v2.0 (2025-10-19) Rewrote acceptance criteria in user story.
+* v3.0 (2025-11-02) Updated UI Wireframe.
+* v4.0 (2025-11-30) Finalize.
 
 # 2. Project Abstract
 **Veato** is a group meal decision assistant that removes the “what should we eat?” friction by cleanly separating **hard constraints** from **soft constraints** and by pairing a curated food database with an LLM-driven ranker. In a team voting session, Veato first hard-filters the menu catalog using each participant’s allergies, dietary restrictions (e.g., vegetarian, halal, gluten-free), and unwanted ingredients so that only safe, acceptable items remain. From this feasible set, the LLM then ranks menus using group soft preferences—favorite cuisines and spice preference—along with an optional occasion note (e.g., “high protein,” “kid-friendly,” “delivery-friendly”).
@@ -54,7 +55,7 @@ As a new user, I want to create an account with an ID and password so that I can
 - **Given** an unauthenticated user on the register screen  
 - **When** they submit a unique `username` and a valid `password` (≥8 chars, includes letter and number)  
 - **Then** the server returns `201 Created` with a user id,  
-- **And** the client navigates to the main screen while storing an auth token in secure storage.
+- **And** the client stores an auth token in secure storage and navigates to the app's landing page.
 
 **AC-AUTH-02: Register with duplicate username (error)**  
 - **Given** an unauthenticated user on the register screen  
@@ -66,23 +67,23 @@ As a new user, I want to create an account with an ID and password so that I can
 - **Given** a registered user on the login screen  
 - **When** they submit correct credentials  
 - **Then** the server returns `200 OK` with an auth token,  
-- **And** the client stores the token and shows the main screen.
+- **And** the client stores it, and shows the landing page.
 
 **AC-AUTH-04: Login (invalid credentials)**  
 - **Given** a registered user on the login screen  
 - **When** they submit an incorrect password  
 - **Then** the server returns `401 Unauthorized`  
-- **And** an inline error “incorrect ID or password” is shown.
+- **And** shows an inline error “incorrect ID or password”.
 
-**AC-AUTH-05: Social login (Google)**  
+**AC-AUTH-05: Google login**  
 - **Given** the login screen is displayed  
 - **When** the user taps “Continue with Google” and completes the provider consent  
-- **Then** the app receives a provider token, exchanges it for an app auth token (`200 OK`),  
+- **Then** the app exchanges the provider token for an app token (`200 OK`),  
 - **And** proceeds as in AC-AUTH-03.
 
 **AC-AUTH-06: Logout**  
 - **Given** an authenticated session  
-- **When** the user taps “Logout”  
+- **When** the user taps “Logout” in the profile page 
 - **Then** the auth token is cleared from secure storage,  
 - **And** the login screen is displayed.
  
