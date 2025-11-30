@@ -99,96 +99,123 @@ As a user, I want to input my restrictions and preferences on first use so that 
 
 **AC-PROFILE-01: Two-step onboarding**  
 - **Given** a first-time user  
-- **When** they complete Step 1 “Hard Constraints” and Step 2 “Soft Preferences” in order  
-- **Then** onboarding is marked complete and a profile object is persisted locally and remotely.
+- **When** they complete Step 1 “Hard Constraints” (allergies, dietary restrictions, unwanted ingredients) and Step 2 “Soft Constraints” (favorite cuisines, spice preference) in order  
+- **Then** onboarding is marked complete and a profile object is persisted locally and and on the backend.
 
 **AC-PROFILE-02: Hard constraints always enforced**  
-- **Given** a profile with `allergy=peanut` and `diet=vegetarian`  
+- **Given** a profile with e.g. `allergy=peanut` and `dietary_restriction=vegetarian`  
 - **When** the server generates candidate menus  
-- **Then** no candidate includes peanuts or non-vegetarian items.
+- **Then** no candidate contains peanuts or non-vegetarian menus.
 
-**AC-PROFILE-03: Soft preferences affect ranking**  
-- **Given** a profile with `cuisine=Korean:high`, `spice=low`  
+**AC-PROFILE-03: Soft constraints affect ranking**  
+- **Given** a profile with e.g. `cuisine=Korean,Japanese`, `spice=low`  
 - **When** candidates are ranked  
-- **Then** items matching `Korean` and `low spice` appear above non-matching items,  
-- **And** no soft preference can cause a hard constraint to be violated.
+- **Then** `Korean`, 'Japanese', and `low spice` menus are placed above non-matches,  
+- **And** no soft constraints can cause a hard constraint violation.
 
-**AC-PROFILE-04: Category sampling & rating initialization**  
-- **Given** the user selected ≥3 preferred categories  
-- **When** the system presents ~10 sample items uniformly from those categories  
-- **Then** the user can rate each as `good / so-so / bad`,  
-- **And** an initial preference vector is stored and used in the next recommendation.  
 
 ---
 
-### III. Updating Food Profiles
+### III. Updating Profile Information & Hard Constraints (My Profile)
 
 **Story**  
-As a user, I want to view and edit my food profile so that changes reflect in recommendations.
+As a user, I want to view and edit my profile so that changes reflect in recommendations.
 
 **Acceptance Criteria**
 
 **AC-PROFILE-UPDATE-01: Edit & immediate effect**  
 - **Given** an existing profile  
-- **When** the user updates any constraint or preference and taps “Save”  
-- **Then** the profile update is persisted (`200 OK`)  
-- **And** the next candidate generation uses the updated profile.
-
-**AC-PROFILE-UPDATE-02: Delete profile**  
-- **Given** an existing profile  
-- **When** the user taps “Delete Profile” and confirms  
-- **Then** local cache is cleared and the backend marks the profile as deleted,  
-- **And** onboarding is shown on next app open.
+- **When** the user updates any profile element (profile picture, full name, username) and/or hard constraint and taps “Save”  
+- **Then** the server persists the update(`200 OK`)  
+- **And** the UI reflects the saved values on return to **My Profile**.
 
 
 ---
 
-### IV. Voting Session & Team Recommendation
+### IV. Team Creation and Management (My Teams)
 
 **Story**  
-As a team leader, I want to create a team and run a voting session so that members can choose a menu that satisfies everyone.
+As a user, I want to create a team and manage members and basic team settings.
 
 **Acceptance Criteria**
 
-**AC-VOTE-01: Team creation**  
-- **Given** an authenticated leader on “Create Team”  
-- **When** they enter a team name (non-empty) and optional password and submit  
-- **Then** the server returns `201 Created` with `team_id`  
-- **And** an invitation link is generated and shareable.
+**AC-TEAM-01: Create Team (modal on My Teams)**
+- **Given** the user is on **My Teams**
+- **When** they open the **Create Team** modal and enter a **non-empty** team name (trimmed)
+- **Then** the server returns `201 Created` with `team_id`
+- **And** the new team card appears at the top of the list.
 
-**AC-VOTE-02: Join via invitation**  
-- **Given** a valid invitation link  
-- **When** a user opens it while authenticated  
-- **Then** the server adds the user to the team (`200 OK`)  
-- **And** the team appears in their Team List.
+**AC-TEAM-02: Invite link generation & share**
+- **Given** a team has been created
+- **When** the user taps **Invite**
+- **Then** an invitation link is generated (deep link containing `team_id`/token) and share options are shown.
 
-**AC-VOTE-03: Candidate generation (5 items)**  
-- **Given** a team with N participants (N≥3) selected for today’s session  
-- **When** the leader taps “Start Session”  
-- **Then** the server proposes **5** candidates using each participant’s profile and hard constraints.
+**AC-TEAM-03: Join via invitation**
+- **Given** a valid invitation link
+- **When** an authenticated user opens it
+- **Then** the server adds the user to the team (`200 OK`)
+- **And** the team card appears in their **My Teams** list.
 
-**AC-VOTE-04: Veto round (1 per user, anonymous)**  
-- **Given** 5 candidates are visible  
-- **When** each participant optionally casts up to **1** veto  
-- **Then** any item with ≥1 veto is removed,  
-- **And** it is replaced by the next best candidate (respecting constraints) until **5** items are restored.
+**AC-TEAM-04: Team list layout & sorting**
+- **Given** the user belongs to ≥1 teams
+- **When** **My Teams** loads
+- **Then** team cards show **name**, **member count**, **last meal poll** (or “None”), and an **Active Poll indicator** (green=active, red=inactive)
+- **And** teams are sorted by **most recent activity** (desc).
 
-**AC-VOTE-05: Locking the Final 5**  
-- **Given** the post-veto list of 5 candidates  
-- **When** all participants press “OK with this 5” **or** **T=15s** expires  
-- **Then** the 5 candidates are locked and move to final ranking.
+**AC-TEAM-05: Open Team Details**
+- **Given** **My Teams** is visible
+- **When** the user taps a team card
+- **Then** the **Team Details** page opens showing a **Leave Team** button (top-right), **Start New Poll** button, and a **Members** section.
 
-**AC-VOTE-06: Final ranking vote (Top-2)**  
-- **Given** the locked 5 candidates  
-- **When** each participant selects **Top-2** preferences  
-- **Then** the server aggregates them into a ranked list (weighted Borda + veto rule),  
-- **And** ties are broken by the documented tie-breaker (deterministic).
+**AC-TEAM-06: Member list display (roles & identity)**
+- **Given** **Team Details** is open
+- **When** members are rendered
+- **Then** each row shows **avatar (if any)**, **username**, a **Leader** badge for the owner, and a **“You”** chip for the current user.
 
-**AC-VOTE-07: Outcome & logging**  
-- **Given** the ranked list is computed  
-- **When** the leader confirms the actually eaten item  
-- **Then** the result is shown to all members,  
-- **And** team/individual models are updated with the outcome log.
+**AC-TEAM-07: Real-time member updates**
+- **Given** **Team Details** is open
+- **When** any member is added/removed from another client
+- **Then** the list reflects the change within **≤3 seconds**.
+
+**AC-TEAM-08: Add member (leader only)**
+- **Given** the current user is the team leader
+- **When** they enter a valid identifier and tap **Add**
+- **Then** the server adds the member (`200 OK`)
+- **And** the member appears in the list.
+
+**AC-TEAM-09: Remove member (leader only, confirm)**
+- **Given** the current user is the team leader
+- **When** they tap **Remove** on a member and confirm
+- **Then** the member is removed (`200 OK`)
+- **And** the list updates accordingly.
+
+**AC-TEAM-10: Leave Team (confirm & cleanup)**
+- **Given** **Team Details** is open
+- **When** the user taps **Leave Team** and confirms in a safety modal
+- **Then** they are removed from the team, the team card disappears from **My Teams**, and they stop receiving notifications for that team.
+- **And** if the user is the **only member**, the team is auto-archived.
+
+**AC-TEAM-11: Edit team name (leader only)**
+- **Given** the current user is the team leader
+- **When** they update the team name and save
+- **Then** the server persists the change (`200 OK`)
+- **And** the new name is reflected on **Team Details** and the **My Teams** card.
+
+**AC-TEAM-12: Permissions enforcement**
+- **Given** a non-leader member
+- **When** they attempt leader actions (add/remove member, rename team)
+- **Then** the UI disables those controls and the API rejects unauthorized requests with `403 Forbidden`.
+
+**AC-TEAM-13: Empty & error states**
+- **Given** a team has **0 other members**
+- **When** **Team Details** opens
+- **Then** an empty state prompts to **Invite members**.
+- **And** network/API errors surface inline with retry.
+
+**AC-TEAM-14: Navigation consistency**
+- **Given** any team screen is open
+- **When** navigating back or leaving a team
+- **Then** the bottom navigation bar remains visible and **My Teams** refreshes to reflect the latest membership.
  
 ---
 
