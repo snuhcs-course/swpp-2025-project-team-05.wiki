@@ -47,145 +47,219 @@ Legend: ✅ strong support · ⚠️ partial/indirect · ❌ not supported.
 ### I. User Authentication
 
 **Story**  
-As a new user, I want to create an account with an ID and password so that I can securely access and personalize my experience.
+As a new or returning user, I want to authenticate with Veato so that my personalized data and teams stay secure.
 
 **Acceptance Criteria**
 
-**AC-AUTH-01: Register with ID/PW (happy path)**  
-- **Given** an unauthenticated user on the register screen  
-- **When** they submit a unique `username` and a valid `password` (≥8 chars, includes letter and number)  
-- **Then** the server returns `201 Created` with a user id,  
-- **And** the client stores an auth token in secure storage and navigates to the app's landing page.
+**AC-AUTH-01: Email registration (happy path)**  
+- **Given** an unauthenticated user on the Register screen  
+- **When** they enter a full name, a unique username (3–20 lowercase letters/numbers/underscore), a valid email, a password ≥6 characters, confirm the password, and tap **Create Account**  
+- **Then** Firebase Auth creates the account, a Firestore profile + username reservation document is written atomically,  
+- **And** the app navigates directly to the onboarding flow.
 
-**AC-AUTH-02: Register with duplicate username (error)**  
-- **Given** an unauthenticated user on the register screen  
-- **When** they submit a `username` that already exists  
-- **Then** the server returns `409 Conflict` with message “username taken”,  
-- **And** the register form highlights the `username` field.
+**AC-AUTH-02: Username or email already taken**  
+- **Given** the Register screen  
+- **When** the username is already reserved or Firebase reports the email is in use  
+- **Then** the transaction fails, Firebase cleans up the temporary account,  
+- **And** the user sees a toast such as “Username already taken” or “Email already in use” without leaving the screen.
 
-**AC-AUTH-03: Login (happy path)**  
-- **Given** a registered user on the login screen  
+**AC-AUTH-03: Email / password login**  
+- **Given** a registered user on the Login screen  
 - **When** they submit correct credentials  
-- **Then** the server returns `200 OK` with an auth token,  
-- **And** the client stores it, and shows the landing page.
+- **Then** the app signs them in with Firebase, checks the onboarding flag in Firestore,  
+- **And** routes them either to onboarding (if incomplete) or to **My Teams**.
 
-**AC-AUTH-04: Login (invalid credentials)**  
-- **Given** a registered user on the login screen  
-- **When** they submit an incorrect password  
-- **Then** the server returns `401 Unauthorized`  
-- **And** shows an inline error “incorrect ID or password”.
+**AC-AUTH-04: Invalid login or malformed email**  
+- **Given** the Login screen  
+- **When** the password is wrong or the email is malformed  
+- **Then** Firebase returns an error and the UI shows the inline toast “The supplied auth credential is incorrect, malformed or has expired”,  
+- **And** the user remains on the Login screen with inputs intact.
 
-**AC-AUTH-05: Google login**  
-- **Given** the login screen is displayed  
-- **When** the user taps “Continue with Google” and completes the provider consent  
-- **Then** the app exchanges the provider token for an app token (`200 OK`),  
-- **And** proceeds as in AC-AUTH-03.
+**AC-AUTH-05: Google Sign-In**  
+- **Given** the Login screen  
+- **When** the user taps **Continue with Google**, completes the provider consent, and Google returns an ID token  
+- **Then** the app exchanges that token via `GoogleAuthProvider`, signs the user into Firebase,  
+- **And** proceeds with the same onboarding-completion check as AC-AUTH-03.
 
-**AC-AUTH-06: Logout**  
-- **Given** an authenticated session  
-- **When** the user taps “Logout” in the profile page 
-- **Then** the auth token is cleared from secure storage,  
-- **And** the login screen is displayed.
- 
+**AC-AUTH-06: Forgot password**  
+- **Given** the Login screen  
+- **When** the user enters a valid email and taps **Forgot password?**  
+- **Then** Firebase sends a reset email and the UI shows “Reset link has been sent if registered”; no additional information about account existence is leaked.
+
+**AC-AUTH-07: Logout from Profile**  
+- **Given** an authenticated session on **My Profile**  
+- **When** the user taps **Log Out**  
+- **Then** `FirebaseAuth.signOut()` is called, the back stack is cleared,  
+- **And** the Login screen is displayed.
 
 ---
 
 ### II. Smart Food Profile Setup (First Startup)
 
 **Story**  
-As a user, I want to input my restrictions and preferences on first use so that the system can generate suitable recommendations.
+As a first-time user, I want to input my dietary restrictions, allergies, ingredients to avoid, favorite cuisines, and spice preference so that Veato only recommends safe, relevant menus.
 
 **Acceptance Criteria**
 
-**AC-PROFILE-01: Two-step onboarding**  
-- **Given** a first-time user  
-- **When** they complete Step 1 “Hard Constraints” (allergies, dietary restrictions, unwanted ingredients) and Step 2 “Soft Constraints” (favorite cuisines, spice preference) in order  
-- **Then** onboarding is marked complete and a profile object is persisted locally and and on the backend.
+**AC-ONBOARD-01: Guided multi-step flow**  
+- **Given** a first-time user that has just signed in  
+- **When** they progress through Welcome → Dietary Restrictions → Allergies → Avoid Ingredients → Favorite Cuisines → Spice Preference → Summary  
+- **Then** each step persists its selections into the in-memory draft,  
+- **And** tapping **Complete Setup** writes the full profile to Firestore with `onboardingCompleted = true`.
 
-**AC-PROFILE-02: Hard constraints always enforced**  
-- **Given** a profile with e.g. `allergy=peanut` and `dietary_restriction=vegetarian`  
-- **When** the server generates candidate menus  
-- **Then** no candidate contains peanuts or non-vegetarian menus.
+**AC-ONBOARD-02: Hard constraints enforced everywhere**  
+- **Given** a profile that marks e.g. `Vegetarian`, `Halal`, and `Allergy = Peanut`  
+- **When** the backend prepares poll candidates for that user’s teams  
+- **Then** no candidate surfaced in any poll or recommendation violates those hard constraints.
 
-**AC-PROFILE-03: Soft constraints affect ranking**  
-- **Given** a profile with e.g. `cuisine=Korean,Japanese`, `spice=low`  
-- **When** candidates are ranked  
-- **Then** `Korean`, 'Japanese', and `low spice` menus are placed above non-matches,  
-- **And** no soft constraints can cause a hard constraint violation.
-
+**AC-ONBOARD-03: Soft preferences drive ranking only**  
+- **Given** a profile with favorite cuisines `[Korean, Japanese]` and `Spice = Low`  
+- **When** Veato ranks menus during poll creation  
+- **Then** Korean/Japanese and low-spice menus are promoted ahead of others,  
+- **And** those soft signals never override the hard-rule filter from AC-ONBOARD-02.
 
 ---
 
 ### III. Updating Profile Information & Hard Constraints (My Profile)
 
 **Story**  
-As a user, I want to view and edit my profile so that changes reflect in recommendations.
+As a returning user, I want to review and edit my account info and hard constraints so that future polls keep reflecting my latest requirements.
 
 **Acceptance Criteria**
 
-**AC-PROFILE-UPDATE-01: Edit & immediate effect**  
-- **Given** an existing profile  
-- **When** the user updates any profile element (profile picture, full name, username) and/or hard constraint and taps “Save”  
-- **Then** the server persists the update(`200 OK`)  
-- **And** the UI reflects the saved values on return to **My Profile**.
+**AC-PROFILE-UPDATE-01: Toggle edit, update, and persist**  
+- **Given** the **My Profile** screen showing photo, full name, username, dietary restrictions, allergies, and ingredients to avoid  
+- **When** the user toggles **Edit**, changes any of those fields, and taps **Save**  
+- **Then** the ViewModel writes the updated profile to Firestore and local DataStore,  
+- **And** the screen returns to read-only mode with the saved values displayed.
 
+**AC-PROFILE-UPDATE-02: Cancel edit restores previous values**  
+- **Given** the user is editing their profile  
+- **When** they tap the close icon instead of Save  
+- **Then** the changes are discarded and the last persisted profile remains visible.
+
+**AC-PROFILE-UPDATE-03: Logout always available**  
+- **Given** the profile view (editing or read-only)  
+- **When** the user taps **Log Out**  
+- **Then** the session ends per AC-AUTH-07.
 
 ---
 
 ### IV. Team Creation and Management (My Teams)
 
 **Story**  
-As a user, I want to create a team and manage members and basic team settings.
+As a team leader, I want to create teams, invite members by username, and curate the roster so that only the right people participate in polls.
 
 **Acceptance Criteria**
 
-**AC-TEAM-01: Create Team (modal on My Teams)**
-- **Given** the user is on **My Teams**
-- **When** they open **Create Team**, enter a **non-empty** team name, and submit
-- **Then** the server returns `201 Created` with `team_id`
-- **And** the new team appears in the list.
+**AC-TEAM-01: Create team from dialog**  
+- **Given** the **My Teams** screen  
+- **When** the user taps **Create new team**, enters a non-empty team name, and confirms  
+- **Then** a Firestore document is created with the user as leader and sole member,  
+- **And** the RecyclerView immediately shows the new card.
 
-**AC-TEAM-02: Add Member by Email**
-- **Given** **Team Details** is open
-- **When** the leader enters a **registered email** and taps **Add**
-- **Then** the member is added (`200 OK`) and appears in the list.
+**AC-TEAM-02: Validation for empty team name**  
+- **Given** the Create Team dialog  
+- **When** the name field is blank  
+- **Then** the **Create** button stays disabled and a toast “Please enter a team name” appears.
 
-**AC-TEAM-03: Member List (roles & identity)**
-- **Given** **Team Details** is open
-- **When** members are displayed
-- **Then** the team leader shows a **“Leader”** badge
-- **And** the current user shows a **“You”** badge.
+**AC-TEAM-03: Team details overview**  
+- **Given** a team card is tapped  
+- **When** **Team Detail** opens  
+- **Then** it shows member count, last poll label, and an **Active** / **Inactive** indicator tied to `currentlyOpenPoll`.
 
-**AC-TEAM-04: Remove Member (leader only, double confirm)**
-- **Given** the leader is viewing **Team Details**
-- **When** they tap the **trash** icon on a member and confirm through a **two-step** safety prompt
-- **Then** the member is removed (`200 OK`) and the list updates.
+**AC-TEAM-04: Add member by username**  
+- **Given** the leader is on **Team Detail**  
+- **When** they type a registered username (case-insensitive, shown as `@username`) and tap **+**  
+- **Then** the backend lookup succeeds, `members` array gains that UID,  
+- **And** the Compose list refreshes with badges (Leader / You).
 
-**AC-TEAM-05: Leave Team (confirm)**
-- **Given** **Team Details** is open
-- **When** a user taps **Leave Team** and confirms
-- **Then** they are removed from the team and the team disappears from **My Teams**.
+**AC-TEAM-05: Add member validation**  
+- **Given** the add-member field  
+- **When** an unknown or already-in-team username is entered  
+- **Then** the app shows “User not found” or “User already in team”, respectively, without mutating Firestore.
 
-**AC-TEAM-06: Edit Team Name (leader only)**
-- **Given** the leader is on **Team Details**
-- **When** they update the team name and save
-- **Then** the change persists (`200 OK`) and is reflected on **My Teams** and **Team Details**.
+**AC-TEAM-06: Remove member (leader only)**  
+- **Given** the leader is viewing the member list  
+- **When** they tap the trash icon on a non-leader member and confirm the dialog  
+- **Then** that UID is removed from `members`, and the row disappears.
 
-**AC-TEAM-07: Permissions Enforcement**
-- **Given** a non-leader member
-- **When** they attempt leader actions (add/remove member, rename team)
-- **Then** those controls are disabled and unauthorized requests are rejected (`403 Forbidden`).
+**AC-TEAM-07: Leave team (non-leader)**  
+- **Given** a non-leader is on **Team Detail**  
+- **When** they tap **Leave Team** and confirm  
+- **Then** their UID is removed from the team and the card vanishes from **My Teams**.
 
-**AC-TEAM-08: Navigation & Refresh**
-- **Given** the user navigates between **My Teams** and **Team Details**
-- **When** members are added/removed or the user leaves a team
-- **Then** **My Teams** reflects the latest state and the bottom navigation remains visible.
- 
+**AC-TEAM-08: Permissions enforced**  
+- **Given** a user who is not the leader  
+- **When** they view **Team Detail**  
+- **Then** the add/remove controls are hidden or disabled, ensuring only leaders can change membership.
+
 ---
 
-**NEEDS FIXING FROM HERE!!!**
+### V. Soft Preference Tuning (My Preferences)
 
-**WE NEED TO ADD UPDATING SOFT CONSTRAINTS IN MY PREFERENCES PAGE, VOTING SESSION, AND NOTIFICATION**
+**Story**  
+As a user, I want to adjust my current favorite cuisines and spice tolerance without touching my hard constraints so that future rankings reflect my mood.
+
+**Acceptance Criteria**
+
+**AC-PREF-01: Edit mode toggle**  
+- **Given** the **My Preferences** screen  
+- **When** the user taps **Edit Preferences**  
+- **Then** the multi-select cuisine chips and spice slider become interactive, with an app bar showing Cancel/Save actions.
+
+**AC-PREF-02: Persist soft preferences**  
+- **Given** the user selected new cuisines and/or a new spice level while editing  
+- **When** they tap the check icon  
+- **Then** the ViewModel saves the soft preference payload via `UserProfileRepository`, shows a snackbar “Preferences saved”,  
+- **And** the controls revert to read-only mode.
+
+**AC-PREF-03: Cancel editing**  
+- **Given** edits are in progress  
+- **When** the user taps the close icon  
+- **Then** unsaved selections are discarded and the previous values remain.
+
+---
+
+### VI. Team Polling & Recommendations
+
+**Story**  
+As a team, we want to run structured meal polls so that everyone can veto unsafe menus, vote, and see a final ranked recommendation.
+
+**Acceptance Criteria**
+
+**AC-POLL-01: Start poll (leader only)**  
+- **Given** a team where the user is the leader and no poll is active  
+- **When** they tap **Start New Poll**, enter a poll title, duration, optional occasion note, and keep at least one member selected  
+- **Then** `PollRepository.startVotingSession` is called, `teams.currentlyOpenPoll` stores the returned `pollId`,  
+- **And** the leader is navigated to **VoteSessionActivity**.
+
+**AC-POLL-02: Poll setup validation**  
+- **Given** the poll setup screen  
+- **When** the title is blank or no members are selected  
+- **Then** the start button is disabled and the UI shows the corresponding toast (“Poll Title cannot be empty” / “At least 1 member must be selected”).
+
+**AC-POLL-03: Join active poll**  
+- **Given** a team has `currentlyOpenPoll` set  
+- **When** any member taps **Join Active Poll** in Team Detail  
+- **Then** `VoteSessionActivity` loads the poll via `PollViewModelFactory`, showing phase-specific UIs.
+
+**AC-POLL-04: Phase 1 voting with veto**  
+- **Given** Poll Phase 1 is active  
+- **When** a member toggles approvals and optionally vetoes one candidate  
+- **Then** the veto immediately calls `rejectCandidateImmediately`, the candidate is replaced, and submitting locks in their ballot.
+
+**AC-POLL-05: Phase 2 single-choice voting**  
+- **Given** the poll has advanced to Phase 2  
+- **When** a member selects exactly one candidate and taps **Lock In Vote**  
+- **Then** the vote is submitted via `submitPhase2Vote`, the UI marks the user as locked, and further edits are blocked.
+
+**AC-POLL-06: Results & navigation**  
+- **Given** the poll is closed  
+- **When** users revisit the poll or stay in-session  
+- **Then** **PollResultScreen** displays the ranked list with a winner highlight and a **Back to Team** button that returns to the originating Team Detail page.
+
+---
 
 # 6. Non-functional Requirements:
 | Non-functional requirement | Details |
