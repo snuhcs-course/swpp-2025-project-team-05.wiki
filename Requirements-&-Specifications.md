@@ -278,21 +278,28 @@ As a team, we want to run structured meal polls so that everyone can veto unsafe
 
 ### User Auth
 ---
+![userauth](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/auth.png)
 
 ### Startup
 ---
+![start](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/startup.png)
 
 ### Team Creation
 ---
+![teamc](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/teamcreate.png)
 
 ### Team Management
 ---
+![teamm](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/teammanage.png)
 
 ### My Profile Page
 ---
+![myprof](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/myprofile.png)
 
 ### My Preferences Page
 ---
+![mypref](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/mypref.png)
 
 ### Voting Session
 ---
+![vote](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/vote.png)
