@@ -29,15 +29,16 @@ e.g.)
 ![Competitive Landscape](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/comp_land.png)
 
 This matrix compares Veato with three common solution categories: General Finders (Naver/Kakao Maps), Food Delivery Apps (Baemin/Coupang Eats), and Poll/Decision Tools (Kakao Polls/Google Forms).
+
 Legend: ✅ strong support · ⚠️ partial/indirect · ❌ not supported.
 
-* General Finders: restaurant discovery and reviews; optimized for places.
+* **General Finders**: restaurant discovery and reviews; optimized for places.
 
-* Food Delivery Apps: ordering; optimized for fulfillment.
+* **Food Delivery Apps**: ordering; optimized for fulfillment.
 
-* Poll/Decision Tools: generic voting; optimized for collecting responses.
+* **Poll/Decision Tools**: generic voting; optimized for collecting responses.
 
-* Veato: end-to-end group meal selection; optimized for safety + fairness + speed.
+* **Veato**: end-to-end group meal selection; optimized for safety + fairness + speed.
 
 # 5. Functional Requirements
 ## User Stories
