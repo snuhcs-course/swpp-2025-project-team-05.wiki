@@ -1,7 +1,8 @@
 ##  Document Revision History
 | Version | Date | Author(s) | Key Updates |
 |----------|------|------------|--------------|
-| 1.4 | Nov 16 2025 | 안종혁 | Update DB Schema |
+| 1.5 | Nov 30 2025 | 쉬슈잔 | Initial version: Update Testing Plan & Unit Testing Result |
+| 1.4 | Nov 16 2025 | 안종혁 | Initial version: Update DB Schema |
 | 1.3 | Nov 02 2025 | 쉬슈잔 | Initial version: Update system architecture, Testing Plan |
 | 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Update system architecture, class diagrams |
 | 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
