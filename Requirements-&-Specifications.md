@@ -26,16 +26,7 @@ e.g.)
 * Mixed-diet groups: at least one member has allergies/celiac/religious rules — confidence that suggestions never violate hard constraints.
 
 # 4. Competitive Landscape
-| Feature / App                                       | General Food Finders | Polling Tools | **Veato (This App)** |
-| --------------------------------------------------- | -------------------- | ------------- | -------------------- |
-| Constraint-first filtering (allergy/budget veto)    | Limited              | None          | **Yes**              |
-| Soft-preference aggregation (weighted Borda + veto) | No                   | No            | **Yes**              |
-| Team creation & invite link/code                    | Some                 | Yes           | **Yes**              |
-| Top-5 auto-proposal for polls                       | No                   | No            | **Yes**              |
-| Explainability (“why this?”)                        | Rare                 | No            | **Yes**              |
-| Learning from logs (online updates)                 | Rare                 | No            | **Yes**              |
-| Privacy controls (hide items, delete/export)        | Varies               | No            | **Yes**              |
-
+![Competitive Landscape](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/comp_land.png)
 
 # 5. Functional Requirements
 ## User Stories
