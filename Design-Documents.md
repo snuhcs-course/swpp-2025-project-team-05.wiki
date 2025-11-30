@@ -212,9 +212,7 @@ This section defines how coverage is measured and verified:
 
 ### 6. Results
 ### a. Unit Testing
-<img width="1200" height="600" alt="Unit Testing Coverage" src="https://github.com/user-attachments/assets/cdc66b9c-d78b-41d2-b0d3-a346d414e05f" />
-
-
+<img width="600" height="400" alt="Unit Testing Coverage" src="https://github.com/user-attachments/assets/2abe937b-88f3-49b9-8788-e0cab147f3fb" />
 
 - **Location**: app/src/test/java
 - **Frameworks**: JUnit 4, Mockito, Robolectric, Kotlin Coroutines Test, Truth
@@ -237,6 +235,84 @@ This section defines how coverage is measured and verified:
   - Verify that UI actions trigger correct data operations and Firestore updates.  
   - Confirm that user authentication, profile saving, and team workflows behave correctly in real runtime environments.
  
+
+<img width="600" height="400" alt="스크린샷 2025-11-30 194744" src="https://github.com/user-attachments/assets/8fcf569d-80b4-433f-b005-59a37d2ed684" />
+<img width="600" height="400" alt="스크린샷 2025-11-30 194316" src="https://github.com/user-attachments/assets/b1346799-8701-48b6-872e-cf4f3e2085da" />
+<img width="600" height="400" alt="스크린샷 2025-11-30 194411" src="https://github.com/user-attachments/assets/efeebc7c-8be3-4eab-8ac6-e359944026a7" />
+<img width="600" height="400" alt="스크린샷 2025-11-30 194621" src="https://github.com/user-attachments/assets/481795bd-d137-47bc-98f7-770f97e23904" />
+
+
+
+---
+
+## Classes
+
+| Class | Tests | Failures | Skipped | Duration | Success rate |
+|-------|-------|----------|---------|----------|--------------|
+| **PreferencesIntegrationTest** | 6 | 0 | 0 | 6s | 100% |
+| **ProfileActivityIntegrationTest** | 16 | 0 | 0 | 13s | 100% |
+| **TeamIntegrationTest** | 12 | 0 | 0 | 13s | 100% |
+| **VoteSettingActivityIntegrationTest** | 8 | 0 | 0 | 15s | 100% |
+
+---
+
+## Test Coverage Highlights
+
+### **PreferencesIntegrationTest (6 tests, 6/6 passed)**
+- Navigation to **MyTeams** and **MyProfile** works correctly.  
+- Spice tolerance levels and favorite cuisine options display properly.  
+- App bar shows **My Preferences** title.  
+- Saving preferences updates visible sections.
+
+---
+
+### **ProfileActivityIntegrationTest (16 tests, 16/16 passed)**
+- App bar title correctly shown in View Mode.  
+- Edit Mode validation:  
+  - Edit actions hidden in View Mode  
+  - Enter/Exit and Cancel transitions behave correctly  
+- Dietary restriction chips visible  
+- Profile picture clickable in Edit Mode  
+- Back button: one instance only, clickable, no crash  
+- Bottom navigation bar:  
+  - Always visible  
+  - All items unique  
+  - Navigation to Preferences / Teams / Profile works  
+
+---
+
+### **TeamIntegrationTest (12 tests, 12/12 passed)**
+- Team detail back navigation returns to My Teams list  
+- Create Team dialog:  
+  - Validates empty team name  
+  - Opens/closes normally  
+  - Can be opened multiple times  
+- Leader-only Start New Poll button visibility validated  
+- TopBar & BottomNavigation visible consistently  
+- Navigation from MyTeams to Profile/Preferences works  
+- Team detail loads and displays basic information  
+
+---
+
+### **VoteSettingActivityIntegrationTest (8 tests, 8/8 passed)**
+- Poll creation full-flow validated:  
+  - Empty title → no crash  
+  - Whitespace-only title → rejected  
+  - No members selected → prevents start  
+  - All members selected by default  
+- Editing title & occasion works  
+- UI elements visible  
+- Member toggle updates selection state  
+- Duration dropdown works properly  
+
+---
+
+## Testing Environment
+- **Location:** `app/src/androidTest/java`  
+- **Frameworks:** AndroidJUnit4, Espresso, Firebase SDK  
+- **Device:** Android Medium_Phone Emulator  
+
+---
 
 ### **Acceptance Testing**
 
