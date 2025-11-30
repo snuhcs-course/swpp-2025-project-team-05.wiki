@@ -166,23 +166,23 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 ## Testing Plan
 ### 1. Architecture & Testing Goal
-Our project follows the **MVVM (Model–View–ViewModel)** architecture across the Android client, with a Python Flask backend service. Our testing goal is to verify correctness, robustness, and integration of each layer — from Firebase Firestore logic to the UI voting flow — while maintaining ≥ 85 % statement coverage.
+Our project follows the **MVVM (Model–View–ViewModel)** architecture across the Android client, with a Python Flask backend service. Our testing goal is to verify correctness, robustness, and integration of each layer — from Firebase Firestore logic to the UI voting flow — while maintaining ≥ 80 % statement coverage.
 
 | Layer | Responsibility | Framework | Goal | Coverage |
 |------------|---------------|---------------|------------------|------|
-| Model | Handles business logic and data operations (e.g., Firestore, repository, data models) | JUnit 4 |  Validate data flow, repository logic, and computation correctness | ≥ 85% |
+| Model | Handles business logic and data operations (e.g., Firestore, repository, data models) | JUnit 4, Mockito | Validate model logic, repository behaviour, and mocked Firestore operations | ≥ 80% |
 | ViewModel | Manages UI state, event handling, and connects View ↔ Model | JUnit 4 + Mockito + Kotlin Coroutines Test | Verify LiveData / StateFlow updates, repository interaction, and logic branching | ≥ 80% |
-| View (UI Layer) | Jetpack Compose screens and navigation components | Integration Tests (Espresso) | Confirm correct display of UI elements, user interactions, and navigation between screens | ≥ 80% |
-| System Integration | Cross-component behavior (e.g., authentication + Firestore + navigation) | Instrumentation Tests | Ensure fragments/activities and backend communicate correctly on real devices | ≥ 70% |
+| View (UI Layer) | Jetpack Compose screens, UI state, and navigation triggers | Robolectric (JVM UI tests), Espresso (instrumented) | Confirm UI rendering, interactions, recomposition behavior, and navigation correctness | ≥ 75% |
+| System Integration | End-to-end behavior across Auth ↔ Firestore ↔ UI | Espresso Instrumentation Tests | Validate real-device flows: login, team creation, poll, voting, preferences | ≥ 70% |
 
 ### 2. Test Coverage Strategy
 This section defines how coverage is measured and verified:
-- Statement coverage (C₀): target ≥ 85 %.
+- Statement coverage (C₀): target ≥ 80 %.
 - Branch coverage (C₁): aim ≥ 70 % for ViewModel logic.
-- Automated measurement: Run tests with coverage in Android Studio (Run > Run with Coverage) to generate a JaCoCo HTML report.
+- Automated measurement: Run tests with coverage in Android Studio to generate a JaCoCo HTML report.
 - Test sources:
-  - **app/src/test/java** → local unit tests (Model, ViewModel)
-  - **app/src/androidTest/java** → instrumented integration tests (View, Navigation)
+  - **app/src/test/java** → local JVM unit tests (Model tests, ViewModel tests, Robolectric tests for Compose UI logic)
+  - **app/src/androidTest/java** → instrumented tests (Expresso UI flows, Navigation tests, End-to-End authentication + Firestore interaction tests)
 
 ### 3. Test Execution Schedule
 | Phase | When Tests Run | Scope | 
@@ -190,37 +190,37 @@ This section defines how coverage is measured and verified:
 | Development | Every commit (before push) | Local JUnit tests must pass before new code is pushed |  
 | Before Pull Request Merge | Upon PM approval / PR review | Run all unit + integration tests with coverage report | 
 | CI Pipeline | On each PR build | Build verification and instrumented tests execution |
-| Pre-Demo Release | After feature freeze | Full test suite + coverage snapshot attached to Iteration 3 submission |
+| Pre-Demo Release | After feature freeze | Full test suite + coverage snapshot attached |
 
 ### 4. Roles & Responsibilities
 | Team Member | Main Responsibility | Test Focus | 
 |------------|-----------------------|---------------|
 | PM | Oversees testing plan execution, monitors coverage report results | Integration / UI flows, coverage tracking |  
 | Frontend Dev | Implement unit & integration tests for ViewModel and UI screens | Espresso UI tests, ViewModel logic | 
-| Backend Dev | Write Flask unit tests for poll API and LLM recommendation module | Pytest unit tests for server.py |
+| Backend Dev | Maintain backend API stability and testability | (No automated Pytest — manual/functional testing only) |
 | All Members | Maintain tests for assigned features before merge | Regression testing of previous features |
 
 ### 5. Tools & Frameworks
-- JUnit 4: Unit testing framework
-- Mockito + mockito-kotlin: Mocking dependencies
+- JUnit 4: Core Unit testing framework
+- Mockito + mockito-kotlin: Mocking framework used to create fake FirebaseAuth, Firestore, and repository dependencies
 - Kotlin Coroutines Test: Verify suspend functions
+- Robolectric: JVM-based testing framework for Jetpack Compose UI logic and Android components without emulator
 - Espresso: UI & navigation integration tests
-- Truth / Hamcrest: Assertions
+- Truth / Hamcrest: Assertions libraries
 - JaCoCo: Coverage report generation
-- Pytest: Validate API routes and response handling
 
 ### 6. Results
 ### a. Unit Testing
 <img width="600" height="400" alt="Unit Testing Coverage" src="https://github.com/user-attachments/assets/2abe937b-88f3-49b9-8788-e0cab147f3fb" />
 
 - **Location**: app/src/test/java
-- **Frameworks**: JUnit 4, Mockito, Kotlin Coroutines Test, Truth
+- **Frameworks**: JUnit 4, Mockito, Robolectric, Kotlin Coroutines Test, Truth
 - **Purpose**:
-  To verify the logical correctness of ViewModel and repository components in isolation, without relying on Firebase or UI layers.
+  To verify the logical correctness of the Model, ViewModel, and Compose UI logic in isolation, without connecting to Firebase or actual Android devices.
 - **Main Focus**:
-  - Validate data flow and business logic inside the Model and ViewModel layers.
-  - Ensure correctness of authentication, input validation, and repository behavior.
-  - Mock external dependencies such as FirebaseAuth and Firestore using Mockito.
+  - Verifying ViewModel state transitions, StateFlow emissions, and event handling.
+  - Ensuring correctness of authentication, poll creation, preference updates, and validation rules.
+  - Using Robolectric to test Compose UI logic (button actions, visibility states, navigation triggers) on the JVM without an emulator.
 
 ### b. Integration Testing (Android Instrumented Tests)
 <img width="600" height="400" alt="Integration Test" src="https://github.com/user-attachments/assets/53a1387c-b73b-43f0-bfa9-be4e759e4954" />
