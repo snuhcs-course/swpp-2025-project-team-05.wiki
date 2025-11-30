@@ -1,8 +1,501 @@
 <details open>
+<summary>🗒 <b>2025-11-30</b> <b>18:00-18:10</b> </summary>
+Focus: Iteration 5 Demo & Release Wrap-up
+
+Recorder: ShuXian Chow
+PM: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Finalized alignment fixes on the voting summary screens and rehearsed the full demo script.
+  - 🧵 **Today:** Lead the live Iteration 5 demo, capture video evidence, and annotate takeaways for the wiki.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Smoke-tested the release candidate on both Pixel and Galaxy devices, updating the QA checklist.
+  - 🧵 **Today:** Facilitate TA Q&A during the demo and polish the final release notes snippet.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Ran smoke tests on team sync/resend flows and trimmed noisy instrumentation logs.
+  - 🧵 **Today:** Monitor Firestore metrics during the demo and log any regressions for retro.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Re-recorded onboarding flows and sanitized analytics events for publication.
+  - 🧵 **Today:** Provide backup demo devices and ship the final startup telemetry configuration.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Double-checked production Firebase rules and Food DB seeding scripts.
+  - 🧵 **Today:** Tag the v1.5 release and keep backend dashboards ready for rapid rollback if needed.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-29</b> <b>18:00-18:10</b> </summary>
+Focus: Release Candidate Sign-off
+
+Recorder: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Validated vote and veto flows with the merged timer patch.
+  - 🧵 **Today:** Merge the last UI polish PR and prep talking points for tomorrow's demo.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Triaged TA-raised UI/UX bugs and documented decisions in the spec.
+  - 🧵 **Today:** Coordinate PR approvals and ensure assets/specs are linked in the wiki.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Verified Firestore indexes for team list and invitation search queries.
+  - 🧵 **Today:** Cut the release branch and rerun the regression suite.
+  - ‼️ **Blockers:** Build pipeline queue adds ~20 min delay
+
+- **안종혁**
+  - ✅ **Yesterday:** Completed the UAT changelog and attached meeting recordings.
+  - 🧵 **Today:** Update wiki metrics and schedule the final dry-run with TA.
+  - ‼️ **Blockers:** Waiting for the last analytics export from Mixpanel
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Validated backend log retention and trimmed noisy traces.
+  - 🧵 **Today:** Tag the RC build and execute post-merge smoke tests.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-28</b> <b>18:00-18:10</b> </summary>
+Focus: Final UAT Polish
+
+Recorder: Sehee Jang
+
+- **장세희**
+  - ✅ **Yesterday:** Fixed the multi-device voting animation glitch flagged in chat.
+  - 🧵 **Today:** Bundle the remaining UI adjustments and verify color contrast targets.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Refined the UAT design spec and updated the acceptance criteria board.
+  - 🧵 **Today:** Align the PM deck with latest screenshots and prep the TA agenda.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Addressed roster rename bugs and retested sync with offline devices.
+  - 🧵 **Today:** Pair-test invite plus veto handoff scenarios.
+  - ‼️ **Blockers:** Need QA to finish data reset before rerun (ETA tonight)
+
+- **안종혁**
+  - ✅ **Yesterday:** Cleaned onboarding copy and localized success screens.
+  - 🧵 **Today:** Verify analytics events for every onboarding step.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Added alerting rules for long-running Retrofit calls.
+  - 🧵 **Today:** Run a load-test subset to ensure Food DB scaling remains stable.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-27</b> <b>18:00-18:10</b> </summary>
+Focus: UAT Prep for TA Feedback
+
+Recorder: Jonghyuk Ahn
+
+- **장세희**
+  - ✅ **Yesterday:** Completed veto round log export and updated facilitator notes.
+  - 🧵 **Today:** Final rehearsal for the UAT script and verify Zoom recording setup.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Consolidated TA feedback and highlighted open UX asks.
+  - 🧵 **Today:** Drive the UAT dry-run checklist and ensure participants have accounts.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Synced team roster data with staging.
+  - 🧵 **Today:** Set up sample teams for the upcoming TA session.
+  - ‼️ **Blockers:** Waiting for Sehee's final candidate set to preload
+
+- **안종혁**
+  - ✅ **Yesterday:** Drafted TA-friendly onboarding instructions.
+  - 🧵 **Today:** Prepare fallback accounts and review success metrics.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Deployed a hotfix for slow vote aggregation jobs.
+  - 🧵 **Today:** Monitor backend logs during the UAT prep run.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-26</b> <b>18:00-18:10</b> </summary>
+Focus: Retrofit Forgot-Password Hotfix
+
+Recorder: SiOn Kang
+
+- **장세희**
+  - ✅ **Yesterday:** Ported the voting summary card to the new typography scale.
+  - 🧵 **Today:** Regression test the flow once the Retrofit patch lands.
+  - ‼️ **Blockers:** Waiting on the backend build to finish
+
+- **강시온**
+  - ✅ **Yesterday:** Updated UX copy for the forgot-password screen.
+  - 🧵 **Today:** Validate that Kotlin/Retrofit error states match the spec.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Reviewed integration test coverage for invites.
+  - 🧵 **Today:** Pair with backend on the check-email API handshake.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Updated onboarding docs with the password reset flow.
+  - 🧵 **Today:** Add instrumentation for the new Retrofit retries.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Fixed the Retrofit check-email API and added tests.
+  - 🧵 **Today:** Deploy the patch to staging and update Postman collections.
+  - ‼️ **Blockers:** Need the Firebase Functions redeploy slot at 19:30
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-25</b> <b>18:00-18:10</b> </summary>
+Focus: UI/UX Advancements
+
+Recorder: ShuXian Chow
+PM: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Added safe-area padding and haptic cues in the voting UI.
+  - 🧵 **Today:** Polish the sticky header and confirm gestures behave on iPhone SE.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Curated before/after clips for UI improvements.
+  - 🧵 **Today:** Collect PM sign-off on the updated storyboard.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Delivered the responsive grid for My Teams.
+  - 🧵 **Today:** Wire up shimmer skeletons and test accessibility labels.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Tweaked typography in the onboarding slider.
+  - 🧵 **Today:** Sync with Sehee on the final accent colors to keep branding consistent.
+  - ‼️ **Blockers:** Waiting for the final Figma export from Sion
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Exposed theme flag APIs for the UI toggles.
+  - 🧵 **Today:** Document the new endpoints and run contract tests.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-24</b> <b>18:00-18:10</b> </summary>
+Focus: Unit Testing Marathon
+
+Recorder: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Scoped model and ViewModel test cases for the voting session.
+  - 🧵 **Today:** Implement the model + ViewModel unit tests (P63).
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Helped outline Activity-level test plans.
+  - 🧵 **Today:** Pair on Activity class tests (P64) and document results.
+  - ‼️ **Blockers:** Emulator farm is slow but manageable
+
+- **하동완**
+  - ✅ **Yesterday:** Built screen-level test scaffolding.
+  - 🧵 **Today:** Finish Compose screen tests (P65) and push the coverage report.
+  - ‡️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Wired the integration test harness skeleton.
+  - 🧵 **Today:** Kick off the end-to-end suite (P66) once mocks stabilize.
+  - ‼️ **Blockers:** Login stub is flaky; issue filed
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Provided backend fakes for testing.
+  - 🧵 **Today:** Seed deterministic data and fix failing mocks.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-23</b> <b>18:00-18:10</b> </summary>
+Focus: Test Data Setup
+
+Recorder: Sehee Jang
+
+- **장세희**
+  - ✅ **Yesterday:** Documented vote result scenarios needed for unit tests.
+  - 🧵 **Today:** Generate JSON fixtures for success and failure paths.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Gathered UX acceptance criteria for the scenarios.
+  - 🧵 **Today:** Update Confluence with the mapping between scenarios and screens.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Cleaned Firestore emulator data.
+  - 🧵 **Today:** Seed reusable team/member fixtures.
+  - ‼️ **Blockers:** Waiting on the final candidate list from Food DB tonight
+
+- **안종혁**
+  - ✅ **Yesterday:** Set up Detox-style onboarding scripts.
+  - 🧵 **Today:** Convert the script into an instrumentation step for CI.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Added CLI toggles for backend seeds.
+  - 🧵 **Today:** Provide stubbed responses through the Cloud Functions emulator.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-22</b> <b>18:00-18:10</b> </summary>
+Focus: Design Pattern Planning
+
+Recorder: SiOn Kang
+
+- **장세희**
+  - ✅ **Yesterday:** Reviewed open PRs for the voting logic refactor.
+  - 🧵 **Today:** Draft the new design-pattern plan for the voting module while holding implementation until coding stabilizes.
+  - ‼️ **Blockers:** Waiting for the remaining coding tasks to finalize before applying the patterns
+
+- **강시온**
+  - ✅ **Yesterday:** Updated the spec doc with placeholders for the upcoming refactor.
+  - 🧵 **Today:** Sync with Sehee on diagrams and share the timeline with TA.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Cleaned the team module to prepare for pattern injections.
+  - 🧵 **Today:** Identify code paths impacted by the future refactor.
+  - ‼️ **Blockers:** Need Sehee's finalized diagram for dependency mapping
+
+- **안종혁**
+  - ✅ **Yesterday:** Verified onboarding components are isolated from the refactor.
+  - 🧵 **Today:** Document integration points and alert QA about regression needs.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Reviewed backend contracts for compatibility.
+  - 🧵 **Today:** Provide guidelines for API clients once the new patterns land.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-21</b> <b>18:00-18:10</b> </summary>
+Focus: Voting & Veto Fixes
+
+Recorder: Jonghyuk Ahn
+
+- **장세희**
+  - ✅ **Yesterday:** Analyzed crash logs from the veto fragment.
+  - 🧵 **Today:** Ship the main voting feature fix (P61) and verify scoreboard updates.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Documented veto round flows for QA.
+  - 🧵 **Today:** Pair with Sehee on UX validation for the veto fix (P62).
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Monitored Firestore latency during vote writes.
+  - 🧵 **Today:** Add extra logging for the veto stage to support debugging.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Ensured onboarding retention metrics were unaffected.
+  - 🧵 **Today:** Update in-app messaging to highlight the improved voting flow.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Added backend guard rails for duplicate votes.
+  - 🧵 **Today:** Deploy the API patch and rerun contract tests.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-20</b> <b>18:00-18:10</b> </summary>
+Focus: Food Database Expansion
+
+Recorder: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Coordinated with backend on the new cuisine tags.
+  - 🧵 **Today:** Update the voting module to surface the additional variants.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Validated user stories tied to the Food DB expansion.
+  - 🧵 **Today:** Update documentation and UI copy for the new options.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Adjusted team filter logic for the larger dataset.
+  - 🧵 **Today:** Ensure My Teams caching handles 300+ menu entries.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Synced profile preferences with the new categories.
+  - 🧵 **Today:** Build a migration script to add sensible defaults.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Imported 50 new menu variants (P60).
+  - 🧵 **Today:** Validate the seeding script and share the CSV snapshot.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-19</b> <b>18:00-18:10</b> </summary>
+Focus: Food DB QA
+
+Recorder: ShuXian Chow
+
+- **장세희**
+  - ✅ **Yesterday:** Verified the candidate list uses the updated Food DB.
+  - 🧵 **Today:** Run UI tests to ensure menu chips wrap correctly with more entries.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Reviewed the Food DB spec updates.
+  - 🧵 **Today:** Update the requirements doc to reflect the larger variant count.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Monitored Firestore cost for the new dataset.
+  - 🧵 **Today:** Optimize queries for menu search and paging.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Extended profile preference toggles to support the new cuisines.
+  - 🧵 **Today:** QA the onboarding steps with the expanded options.
+  - ‼️ **Blockers:** Waiting on the latest asset icons
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Ran data validation on the Food DB import.
+  - 🧵 **Today:** Provide a summary report and attach it to the wiki.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-18</b> <b>18:00-18:10</b> </summary>
+Focus: Spec Alignment
+
+Recorder: SiOn Kang
+
+- **장세희**
+  - ✅ **Yesterday:** Drafted the checklist for the upcoming voting fixes.
+  - 🧵 **Today:** Sync with PM on acceptance criteria for P61/P62.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Organized the requirements board with the new due dates.
+  - 🧵 **Today:** Share the updated timeline snapshot to the Discord channel.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Reviewed the integration test plan from QA.
+  - 🧵 **Today:** Outline data dependencies for the upcoming unit tests.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Confirmed onboarding analytics requirements.
+  - 🧵 **Today:** Align with backend on event naming for the next release.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Created a checklist for Retrofit and Firestore updates.
+  - 🧵 **Today:** Provide ETAs for the API surfaces needed next week.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details>
+<summary>🗒 <b>2025-11-17</b> <b>18:00-18:10</b> </summary>
+Focus: Weekly Planning
+
+Recorder: Sehee Jang
+PM: Dongwan Ha
+
+- **장세희**
+  - ✅ **Yesterday:** Wrapped up the Iteration 4 retro and cleaned the backlog.
+  - 🧵 **Today:** Prioritize voting fixes and Food DB work for the new sprint.
+  - ‼️ **Blockers:** None
+
+- **강시온**
+  - ✅ **Yesterday:** Gathered TA comments from the weekend sync.
+  - 🧵 **Today:** Update the Notion board and assign owners for new tasks.
+  - ‼️ **Blockers:** None
+
+- **하동완**
+  - ✅ **Yesterday:** Documented team sync issues from support pings.
+  - 🧵 **Today:** Plan instrumentation to monitor invitations this week.
+  - ‼️ **Blockers:** None
+
+- **안종혁**
+  - ✅ **Yesterday:** Cleaned the onboarding analytics backlog.
+  - 🧵 **Today:** Prepare UAT onboarding scenario scripts.
+  - ‼️ **Blockers:** None
+
+- **쉬슈잔**
+  - ✅ **Yesterday:** Reviewed server metrics after Iteration 4 release.
+  - 🧵 **Today:** Schedule backend maintenance windows for the sprint.
+  - ‼️ **Blockers:** None
+
+</details>
+
+---
+
+<details open>
 <summary>🗒 <b>2025-11-16</b> <b>18:00-18:10</b> </summary>
 Focus: Final Day & Preparation
 
-Recoder: Jonghyuk Ahn
+Recorder: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Final testing of voting flow end-to-end, prepare demo demo materials
@@ -37,7 +530,7 @@ Recoder: Jonghyuk Ahn
 <summary>🗒 <b>2025-11-15</b> <b>18:00-18:10</b> </summary>
 Focus: Final Day & Preparation
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed voting session UI refinements and tested veto round functionality
@@ -71,7 +564,7 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-11-14</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Fixed voting session UI bugs and improved user feedback messages
@@ -105,7 +598,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-11-13</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Integrated voting session with backend API and tested vote submission
@@ -139,7 +632,7 @@ Recoder: SiOn Kang
 <details>
 <summary>🗒 <b>2025-11-12</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Completed veto round UI implementation and vote aggregation logic
@@ -173,7 +666,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-11-11</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Implemented Top-2 selection functionality and started veto round UI
@@ -207,7 +700,8 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-11-10</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow (PM)
+Recorder: ShuXian Chow
+PM: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Completed candidate display UI and voting interface components
@@ -241,7 +735,7 @@ Recoder: ShuXian Chow (PM)
 <details>
 <summary>🗒 <b>2025-11-09</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Implemented candidate list UI and voting interaction components
@@ -275,7 +769,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-11-08</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Completed voting session activity layout and started candidate display
@@ -309,7 +803,7 @@ Recoder: SiOn Kang
 <details>
 <summary>🗒 <b>2025-11-07</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Started implementing voting session UI components
@@ -343,7 +837,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-11-06</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed voting session ViewModel and repository structure
@@ -377,7 +871,7 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-11-05</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Continued voting session ViewModel development and designed voting UI structure
@@ -411,7 +905,7 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-11-04</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Completed voting session data models and started ViewModel implementation
@@ -445,7 +939,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-11-03</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Designed voting session architecture and started ViewModel implementation
@@ -480,7 +974,8 @@ Recoder: SiOn Kang
 <summary>🗒 <b>2025-11-02</b> <b>18:00-18:10</b> </summary>
 Focus: Kickoff
 
-Recoder: ShuXian Chow (PM)
+Recorder: ShuXian Chow
+PM: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and started data model design
@@ -514,7 +1009,7 @@ Recoder: ShuXian Chow (PM)
 <details>
 <summary>🗒 <b>2025-11-01</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Prepared demo planning and reviewed voting session requirements
@@ -548,7 +1043,8 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-10-31</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang (PM)
+Recorder: Sehee Jang
+PM: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Completed project review and prepared for demo
@@ -582,7 +1078,7 @@ Recoder: Sehee Jang (PM)
 <details>
 <summary>🗒 <b>2025-10-30</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed project deliverables and prepared demo planning
@@ -616,7 +1112,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-10-29</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Prepared demo planning materials
@@ -650,7 +1146,7 @@ Recoder: SiOn Kang
 <details>
 <summary>🗒 <b>2025-10-28</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Completed project feature development
@@ -684,7 +1180,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-10-27</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Continued project feature development
@@ -718,7 +1214,8 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-10-26</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang (PM)
+Recorder: Sehee Jang
+PM: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Worked on project features
@@ -752,7 +1249,7 @@ Recoder: Sehee Jang (PM)
 <details>
 <summary>🗒 <b>2025-10-25</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Started project feature development
@@ -786,7 +1283,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-10-24</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Completed project planning
@@ -820,7 +1317,7 @@ Recoder: SiOn Kang
 <details>
 <summary>🗒 <b>2025-10-23</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Prepared demo planning materials
@@ -854,7 +1351,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-10-22</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed project wrap-up
@@ -889,7 +1386,8 @@ Recoder: ShuXian Chow
 <summary>🗒 <b>2025-10-21</b> <b>18:00-18:10</b> </summary>
 Focus: Progress Update
 
-Recoder: Sehee Jang (PM)
+Recorder: Sehee Jang
+PM: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed project features
@@ -923,7 +1421,7 @@ Recoder: Sehee Jang (PM)
 <details>
 <summary>🗒 <b>2025-10-20</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Continued project feature work
@@ -958,7 +1456,8 @@ Recoder: Dongwan Ha
 <summary>🗒 <b>2025-10-19</b> <b>18:00-18:10</b> </summary>
 Focus: Kickoff
 
-Recoder: Sehee Jang (PM)
+Recorder: Sehee Jang
+PM: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Started project feature development
@@ -992,7 +1491,7 @@ Recoder: Sehee Jang (PM)
 <details>
 <summary>🗒 <b>2025-10-18</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Completed project planning
@@ -1026,7 +1525,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-10-17</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Prepared project planning
@@ -1060,7 +1559,8 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-10-16</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang (PM)
+Recorder: SiOn Kang
+PM: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed project wrap-up
@@ -1094,7 +1594,7 @@ Recoder: SiOn Kang (PM)
 <details>
 <summary>🗒 <b>2025-10-15</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Worked on project features
@@ -1129,7 +1629,8 @@ Recoder: Dongwan Ha
 <summary>🗒 <b>2025-10-14</b> <b>18:00-18:10</b> </summary>
 Focus: Project Progress
 
-Recoder: SiOn Kang (PM)
+Recorder: SiOn Kang
+PM: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Started project feature development
@@ -1163,7 +1664,7 @@ Recoder: SiOn Kang (PM)
 <details>
 <summary>🗒 <b>2025-10-13</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Completed project planning
@@ -1197,7 +1698,7 @@ Recoder: SiOn Kang
 <details>
 <summary>🗒 <b>2025-10-12</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Prepared project planning materials
@@ -1231,7 +1732,7 @@ Recoder: Sehee Jang
 <details>
 <summary>🗒 <b>2025-10-11</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Completed project setup and planning
@@ -1265,7 +1766,8 @@ Recoder: ShuXian Chow
 <details>
 <summary>🗒 <b>2025-10-10</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang (PM)
+Recorder: SiOn Kang
+PM: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Worked on project setup
@@ -1299,7 +1801,7 @@ Recoder: SiOn Kang (PM)
 <details>
 <summary>🗒 <b>2025-10-09</b> <b>18:00-18:10</b> </summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Started project setup
@@ -1333,7 +1835,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-10-08</b> <b>18:00-18:10</b> </summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Completed tool setup and development kickoff
@@ -1368,7 +1870,8 @@ Recoder: SiOn Kang
 <summary>🗒 <b>2025-10-07</b> <b>18:00-18:10</b> </summary>
 Focus: Project Progress
 
-Recoder: SiOn Kang (PM)
+Recorder: SiOn Kang
+PM: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and started data model design
@@ -1402,7 +1905,7 @@ Recoder: SiOn Kang (PM)
 <details>
 <summary>🗒 <b>2025-10-06</b> <b>18:00-18:10</b> </summary>
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Prepared demo materials and updated documentation
@@ -1437,7 +1940,8 @@ Recoder: ShuXian Chow
 <summary>🗒 <b>2025-10-05</b> <b>18:00-18:10</b> </summary>
 Focus: Kickoff
 
-Recoder: SiOn Kang (PM)
+Recorder: SiOn Kang
+PM: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and prepared development plan
@@ -1471,7 +1975,7 @@ Recoder: SiOn Kang (PM)
 <details>
 <summary>🗒 <b>2025-10-04</b> <b>11:00-11:10</b></summary>
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and prepared development plan
@@ -1505,7 +2009,7 @@ Recoder: Dongwan Ha
 <details>
 <summary>🗒 <b>2025-10-03</b> <b>10:00-10:10</b></summary>
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and prepared development plan
@@ -1540,7 +2044,7 @@ Recoder: SiOn Kang
 <summary>🗒 <b>2025-10-02</b> <b>15:15-15:25</b></summary>
 Focus: Tool Setup and Development Kickoff
 
-Recoder: Jonghyuk Ahn
+Recorder: Jonghyuk Ahn
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements and prepared for development
@@ -1575,7 +2079,7 @@ Recoder: Jonghyuk Ahn
 <summary>🗒 <b>2025-09-30</b> <b>15:15-15:25</b></summary>
 Focus: Finalizing Design Deliverables & Preparing for Development
 
-Recoder: ShuXian Chow
+Recorder: ShuXian Chow
 
 - **장세희**
   - ✅ **Yesterday:** Worked on voting session wireframe design
@@ -1610,7 +2114,7 @@ Recoder: ShuXian Chow
 <summary>🗒 <b>2025-09-27</b> <b>11:00-11:10</b></summary>
 Focus: Collaborative Design Phase
 
-Recoder: Sehee Jang
+Recorder: Sehee Jang
 
 - **장세희**
   - ✅ **Yesterday:** Created initial voting session wireframe drafts
@@ -1645,7 +2149,7 @@ Recoder: Sehee Jang
 <summary>🗒 <b>2025-09-26</b> <b>12:00-12:10</b></summary>
 Focus: Collaborative Design Phase
 
-Recoder: Dongwan Ha
+Recorder: Dongwan Ha
 
 - **장세희**
   - ✅ **Yesterday:** Started working on voting session user story
@@ -1680,7 +2184,7 @@ Recoder: Dongwan Ha
 <summary>🗒 <b>2025-09-25</b> <b>15:15-15:25</b></summary>
 Focus: Collaborative Design Phase
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed voting session requirements
@@ -1715,7 +2219,7 @@ Recoder: SiOn Kang
 <summary>🗒 <b>2025-09-24</b> <b>12:00-12:10</b></summary>
 Focus: Initial discussion on app features
 
-Recoder: SiOn Kang
+Recorder: SiOn Kang
 
 - **장세희**
   - ✅ **Yesterday:** Reviewed project requirements and voting session specifications
