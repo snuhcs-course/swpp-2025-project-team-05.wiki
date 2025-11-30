@@ -12,7 +12,18 @@ Voting runs in two phases. **Phase 1** presents the Top-5 ranked menus; each vot
 
 
 # 3. Customer
-Primary users are small groups (friends, classmates, clubs, teams, families) that frequently struggle to agree on a menu and need a fast, fair consensus.
+Primary audience: small groups who want a fast, fair way to choose what to eat together. They value safety (no hard constraint violations), speed (decision in under 5 minutes), and fairness (everyone gets a say).
+
+e.g.)
+* Friends/roommates: weeknight dinner, late-night delivery, weekend meetups—avoid endless “what about…?” loops.
+
+* Students/clubs: post-class meals or hackathon nights—time-boxed decisions with varied diets.
+
+* Families: parents + kids or multi-generational households—kid-friendly options and allergy-safe results.
+
+* Work micro-teams: office lunch or overtime dinners—quick consensus without derailing schedules.
+
+* Mixed-diet groups: at least one member has allergies/celiac/religious rules—confidence that suggestions never violate hard constraints.
 
 # 4. Competitive Landscape
 | Feature / App                                       | General Food Finders | Polling Tools | **Veato (This App)** |
