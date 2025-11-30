@@ -41,7 +41,7 @@ Legend: ✅ strong support · ⚠️ partial/indirect · ❌ not supported.
 * **Veato**: end-to-end group meal selection; optimized for safety + fairness + speed.
 
 # 5. Functional Requirements
-## User Stories
+## 5.1 User Stories
 
 ### I. User Authentication
 
