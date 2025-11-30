@@ -141,219 +141,51 @@ As a user, I want to create a team and manage members and basic team settings.
 
 **AC-TEAM-01: Create Team (modal on My Teams)**
 - **Given** the user is on **My Teams**
-- **When** they open the **Create Team** modal and enter a **non-empty** team name (trimmed)
+- **When** they open **Create Team**, enter a **non-empty** team name, and submit
 - **Then** the server returns `201 Created` with `team_id`
-- **And** the new team card appears at the top of the list.
+- **And** the new team appears in the list.
 
-**AC-TEAM-02: Invite link generation & share**
-- **Given** a team has been created
-- **When** the user taps **Invite**
-- **Then** an invitation link is generated (deep link containing `team_id`/token) and share options are shown.
-
-**AC-TEAM-03: Join via invitation**
-- **Given** a valid invitation link
-- **When** an authenticated user opens it
-- **Then** the server adds the user to the team (`200 OK`)
-- **And** the team card appears in their **My Teams** list.
-
-**AC-TEAM-04: Team list layout & sorting**
-- **Given** the user belongs to ≥1 teams
-- **When** **My Teams** loads
-- **Then** team cards show **name**, **member count**, **last meal poll** (or “None”), and an **Active Poll indicator** (green=active, red=inactive)
-- **And** teams are sorted by **most recent activity** (desc).
-
-**AC-TEAM-05: Open Team Details**
-- **Given** **My Teams** is visible
-- **When** the user taps a team card
-- **Then** the **Team Details** page opens showing a **Leave Team** button (top-right), **Start New Poll** button, and a **Members** section.
-
-**AC-TEAM-06: Member list display (roles & identity)**
+**AC-TEAM-02: Add Member by Email**
 - **Given** **Team Details** is open
-- **When** members are rendered
-- **Then** each row shows **avatar (if any)**, **username**, a **Leader** badge for the owner, and a **“You”** chip for the current user.
+- **When** the leader enters a **registered email** and taps **Add**
+- **Then** the member is added (`200 OK`) and appears in the list.
 
-**AC-TEAM-07: Real-time member updates**
+**AC-TEAM-03: Member List (roles & identity)**
 - **Given** **Team Details** is open
-- **When** any member is added/removed from another client
-- **Then** the list reflects the change within **≤3 seconds**.
+- **When** members are displayed
+- **Then** the team leader shows a **“Leader”** badge
+- **And** the current user shows a **“You”** badge.
 
-**AC-TEAM-08: Add member (leader only)**
-- **Given** the current user is the team leader
-- **When** they enter a valid identifier and tap **Add**
-- **Then** the server adds the member (`200 OK`)
-- **And** the member appears in the list.
+**AC-TEAM-04: Remove Member (leader only, double confirm)**
+- **Given** the leader is viewing **Team Details**
+- **When** they tap the **trash** icon on a member and confirm through a **two-step** safety prompt
+- **Then** the member is removed (`200 OK`) and the list updates.
 
-**AC-TEAM-09: Remove member (leader only, confirm)**
-- **Given** the current user is the team leader
-- **When** they tap **Remove** on a member and confirm
-- **Then** the member is removed (`200 OK`)
-- **And** the list updates accordingly.
-
-**AC-TEAM-10: Leave Team (confirm & cleanup)**
+**AC-TEAM-05: Leave Team (confirm)**
 - **Given** **Team Details** is open
-- **When** the user taps **Leave Team** and confirms in a safety modal
-- **Then** they are removed from the team, the team card disappears from **My Teams**, and they stop receiving notifications for that team.
-- **And** if the user is the **only member**, the team is auto-archived.
+- **When** a user taps **Leave Team** and confirms
+- **Then** they are removed from the team and the team disappears from **My Teams**.
 
-**AC-TEAM-11: Edit team name (leader only)**
-- **Given** the current user is the team leader
+**AC-TEAM-06: Edit Team Name (leader only)**
+- **Given** the leader is on **Team Details**
 - **When** they update the team name and save
-- **Then** the server persists the change (`200 OK`)
-- **And** the new name is reflected on **Team Details** and the **My Teams** card.
+- **Then** the change persists (`200 OK`) and is reflected on **My Teams** and **Team Details**.
 
-**AC-TEAM-12: Permissions enforcement**
+**AC-TEAM-07: Permissions Enforcement**
 - **Given** a non-leader member
 - **When** they attempt leader actions (add/remove member, rename team)
-- **Then** the UI disables those controls and the API rejects unauthorized requests with `403 Forbidden`.
+- **Then** those controls are disabled and unauthorized requests are rejected (`403 Forbidden`).
 
-**AC-TEAM-13: Empty & error states**
-- **Given** a team has **0 other members**
-- **When** **Team Details** opens
-- **Then** an empty state prompts to **Invite members**.
-- **And** network/API errors surface inline with retry.
-
-**AC-TEAM-14: Navigation consistency**
-- **Given** any team screen is open
-- **When** navigating back or leaving a team
-- **Then** the bottom navigation bar remains visible and **My Teams** refreshes to reflect the latest membership.
+**AC-TEAM-08: Navigation & Refresh**
+- **Given** the user navigates between **My Teams** and **Team Details**
+- **When** members are added/removed or the user leaves a team
+- **Then** **My Teams** reflects the latest state and the bottom navigation remains visible.
  
 ---
 
-### V. Menu Logging
+**NEEDS FIXING FROM HERE!!!**
 
-**Story**  
-As a user, I want to log meals quickly so that I can keep a simple record.
-
-**Acceptance Criteria**
-
-**AC-LOG-01: Category mapping**  
-- **Given** a free-text search like “치즈김밥”  
-- **When** the user logs it  
-- **Then** it maps to a known category (e.g., “김밥”) and stores both raw text and category.
-
-**AC-LOG-02: Optional details**  
-- **Given** the logging form  
-- **When** the user submits with or without rating/notes  
-- **Then** the entry is saved successfully in both cases.
-
-**AC-LOG-03: Exclude desserts/drinks from suggestions**  
-- **Given** the suggestion list  
-- **When** the user types a query  
-- **Then** dessert/drink items are not included in autosuggestions.
-
-
----
-
-### VI. Team Management
-
-**Story**  
-As a user, I want to manage the teams I belong to so that my list stays relevant.
-
-**Acceptance Criteria**
-
-**AC-TEAM-01: Team list ordering**  
-- **Given** the user belongs to multiple teams  
-- **When** the team list loads  
-- **Then** teams are sorted by **most recent activity** descending.
-
-**AC-TEAM-02: View team details**  
-- **Given** the team list  
-- **When** the user selects a team  
-- **Then** member list and recent sessions are displayed.
-
-**AC-TEAM-03: Leave team**  
-- **Given** the user is a member of team X  
-- **When** they choose “Leave Team” and confirm  
-- **Then** team X disappears from their list, notifications stop, and they no longer appear in X’s member list,  
-- **And** they can rejoin later via a valid invitation.
-
----
-
-### VII. Member Directory (Within Team)
-
-**Story**  
-As a team member, I want to see who is in my team.
-
-**Acceptance Criteria**
-
-**AC-MEMBER-01: Real-time updates**  
-- **Given** the member directory view  
-- **When** a member joins or leaves  
-- **Then** the list updates within **3 seconds**.
-
-**AC-MEMBER-02: Identity display**  
-- **Given** the member directory view  
-- **When** it renders  
-- **Then** each member shows `username` and avatar (if available).
-
----
-
-### VIII. Session Participation Control
-
-**Story**  
-As a leader, I want to exclude non-participants from today’s session.
-
-**Acceptance Criteria**
-
-**AC-PARTICIPANT-01: Toggle participants**  
-- **Given** the pre-session screen  
-- **When** the leader toggles a member to “excluded”  
-- **Then** that member does not receive session notifications,  
-- **And** they are excluded from candidate generation and voting tallies.
-
----
-
-### IX. Push Notifications (Future Feature)
-
-**Story**  
-As a user, I want push alerts for session start and finalization.
-
-**Acceptance Criteria**
-
-**AC-PUSH-01: Session start**  
-- **Given** a user has notifications enabled  
-- **When** a team they belong to starts a session  
-- **Then** they receive a push notification.
-
-**AC-PUSH-02: Final result**  
-- **Given** notifications enabled  
-- **When** a session ends with a chosen menu  
-- **Then** they receive a push notification with the result.
-
-**AC-PUSH-03: Settings**  
-- **Given** app settings  
-- **When** the user disables notifications  
-- **Then** no push is delivered thereafter. 
-
----
-
-### X. Menu Explanations
-
-**Story**  
-As a user, I want explanations for recommendations.
-
-**Acceptance Criteria**
-
-**AC-EXPLAIN-01: Show aggregated reasons**  
-- **Given** a recommended item in list or detail  
-- **When** explanations are displayed  
-- **Then** they highlight matched attributes (e.g., “4/5 prefer Korean; fits budget”),  
-- **And** no individual’s sensitive data is shown.
-
----
-
-### XI. In-App Consensus View
-
-**Story**  
-As a team member, I want to see the final choice and ranking later.
-
-**Acceptance Criteria**
-
-**AC-CONSENSUS-01: Summary page**  
-- **Given** a finished session  
-- **When** any member opens the session summary  
-- **Then** the final chosen item and the full ranked list are displayed,  
-- **And** the outcome persists for later review and model updates.
+**WE NEED TO ADD UPDATING SOFT CONSTRAINTS IN MY PREFERENCES PAGE, VOTING SESSION, AND NOTIFICATION**
 
 # 6. Non-functional Requirements:
 | Non-functional requirement | Details |
