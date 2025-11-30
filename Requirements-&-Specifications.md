@@ -161,7 +161,8 @@ As a team leader, I want to create teams, invite members by username, and curate
 **AC-TEAM-02: Validation for empty team name**  
 - **Given** the Create Team dialog  
 - **When** the name field is blank  
-- **Then** the **Create** button stays disabled and a toast “Please enter a team name” appears.
+- **Then** tapping **Create** immediately short-circuits the handler, shows the toast “Please enter a team name”,  
+- **And** no Firestore write is attempted.
 
 **AC-TEAM-03: Team details overview**  
 - **Given** a team card is tapped  
@@ -237,7 +238,8 @@ As a team, we want to run structured meal polls so that everyone can veto unsafe
 **AC-POLL-02: Poll setup validation**  
 - **Given** the poll setup screen  
 - **When** the title is blank or no members are selected  
-- **Then** the start button is disabled and the UI shows the corresponding toast (“Poll Title cannot be empty” / “At least 1 member must be selected”).
+- **Then** tapping **Start New Poll** returns early, surfaces the toast (“Poll Title cannot be empty” / “At least 1 member must be selected”),  
+- **And** no API call is made until both fields are valid.
 
 **AC-POLL-03: Join active poll**  
 - **Given** a team has `currentlyOpenPoll` set  
