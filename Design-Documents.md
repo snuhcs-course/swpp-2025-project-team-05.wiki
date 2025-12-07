@@ -256,12 +256,12 @@ To validate end-to-end interactions among Activities, ViewModels, Firebase Authe
 
 ### **Acceptance Testing**
 
-| # | User Story | Expected Result |
-|---|-------------|----------------|
-| 1 | As a new user, I can register and log in securely. | Redirect to main screen |
-| 2 | As a user, I can set dietary and cuisine preferences. | Profile saved and retrievable |
-| 3 | As a user, I can create or join a team. | Team visible in dashboard |
-| 4 | As a team, we can start a voting session. | Voting result calculated |
-| 5 | As a team, I can view past menu histories. | History loads correctly |
+| # | User Story | Acceptance Criterion|
+|---|------------|---------------------|
+| 1 | As a first-time user, I want to input my dietary restrictions, allergies, ingredients to avoid, favorite cuisines, and spice preference so that Veato only recommends safe, relevant menus. | When the user completes Step 7 and taps Complete Setup, the system must save all onboarding data and redirect to My Preferences. |
+| 2 | As a returning user, I want to review and edit my account info and hard constraints so that future polls keep reflecting my latest requirements. | When the user edits and saves changes, the system must update Firestore and return to View Mode with the new information displayed. |
+| 3 | As a user, I want to adjust my current favorite cuisines and spice tolerance without touching my hard constraints so that future rankings reflect my mood. | When the user updates and saves soft preferences, the system must store the changes and use them immediately in future polls. |
+| 4 | As a team leader, I want to create teams, invite members by username, and curate the roster so that only the right people participate in polls. | When the leader creates a team or updates team members, the system must save the roster and display the updated list in My Teams. |
+| 5 | As a team, we want to run structured meal polls so that everyone can veto unsafe menus, vote, and see a final ranked recommendation. | When the leader starts a poll and members vote or veto, the system must generate top-5 AI menu recommendations and update all devices in real time. |
 
 ---
