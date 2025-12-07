@@ -222,11 +222,11 @@ This section defines how coverage is measured and verified:
 - **Location**: app/src/test/java
 - **Frameworks**: JUnit 4, Mockito, Robolectric, Kotlin Coroutines Test, Truth
 - **Purpose**:
-  To verify the logical correctness of the Model, ViewModel, and Compose UI logic in isolation, without connecting to Firebase or actual Android devices.
-- **Main Focus**:
-  - Verifying ViewModel state transitions, StateFlow emissions, and event handling.
+  To verify the logical correctness of the Model, ViewModel, and Compose UI logic in isolation, without connecting to Firebase, Android components, or physical/emulated devices.
+- **Main Focus Areas**:
+  - Verifying ViewModel state transitions, StateFlow emission accuracy, and event handling (poll creation, authentication results, & preference updates).
   - Ensuring correctness of authentication, poll creation, preference updates, and validation rules.
-  - Using Robolectric to test Compose UI logic (button actions, visibility states, navigation triggers) on the JVM without an emulator.
+  - Using Robolectric to test Compose UI logic (button click, visibility and state changes, navigation triggers) on the JVM without an emulator.
 
 ### b. Integration Testing (Android Instrumented Tests)
 <img width="600" height="400" alt="Integration Test" src="https://github.com/user-attachments/assets/53a1387c-b73b-43f0-bfa9-be4e759e4954" />
