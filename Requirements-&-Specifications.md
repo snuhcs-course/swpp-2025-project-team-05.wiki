@@ -296,7 +296,7 @@ As a team, we want to run structured meal polls so that everyone can veto unwant
 
 ### My Profile Page
 ---
-![myprof](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/myprofile.png)
+![myprofprof](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/myprofprof.png)
 
 ### My Preferences Page
 ---
