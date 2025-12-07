@@ -225,44 +225,43 @@ As a user, I want to adjust my current favorite cuisines and spice tolerance wit
 
 ---
 
-### VI. Team Polling & Recommendations
+### VI. Team Vote Session & Recommendations
 
 **Story**  
-As a team, we want to run structured meal polls so that everyone can veto unsafe menus, vote, and see a final ranked recommendation.
+As a team, we want to run structured meal polls so that everyone can veto unwanted menus, vote, and see the finalized recommendation.
 
 **Acceptance Criteria**
 
-**AC-POLL-01: Start poll (leader only)**  
-- **Given** a team where the user is the leader and no poll is active  
-- **When** they tap **Start New Poll**, enter a poll title, duration, optional occasion note, and keep at least one member selected  
-- **Then** `PollRepository.startVotingSession` is called, `teams.currentlyOpenPoll` stores the returned `pollId`,  
-- **And** the leader is navigated to **VoteSessionActivity**.
+**AC-POLL-01: Start poll (leader only, fixed timers)**  
+- **Given** the user is the team leader and no poll is active  
+- **When** they tap **Start New Poll**, enter a poll non-empty title, optionally fill Poll Details, and keep at least one member selected  
+- **Then** the backend creates the session with Phase 1 = 3:00 and Phase 2 = 1:00 (server-authoritative), returns 'pollId', and the app navigates to the voting session.
 
 **AC-POLL-02: Poll setup validation**  
 - **Given** the poll setup screen  
 - **When** the title is blank or no members are selected  
-- **Then** tapping **Start New Poll** returns early, surfaces the toast (“Poll Title cannot be empty” / “At least 1 member must be selected”),  
+- **Then** tapping **Start New Poll** returns early, surfaces the toast (“Poll Title cannot be empty.” / “Select at least one member.”),  
 - **And** no API call is made until both fields are valid.
 
 **AC-POLL-03: Join active poll**  
-- **Given** a team has `currentlyOpenPoll` set  
-- **When** any member taps **Join Active Poll** in Team Detail  
-- **Then** `VoteSessionActivity` loads the poll via `PollViewModelFactory`, showing phase-specific UIs.
+- **Given** a team has an active poll 
+- **When** any selected participant taps **Join Active Poll**
+- **Then** the session loads with the correct phase UI and server timers.
 
-**AC-POLL-04: Phase 1 voting with veto**  
-- **Given** Poll Phase 1 is active  
-- **When** a member toggles approvals and optionally vetoes one candidate  
-- **Then** the veto immediately calls `rejectCandidateImmediately`, the candidate is replaced, and submitting locks in their ballot.
+**AC-POLL-04: Phase 1 multi-choice voting with veto**  
+- **Given** Phase 1 is active  
+- **When** a member selects items and optionally vetoes one candidate
+- **Then** the veto removes that item and replaces it with the next-best; any participant who had that item ID selected is auto-deselected, set to Needs Review, and prompted to re-lock; others remain locked.
 
 **AC-POLL-05: Phase 2 single-choice voting**  
-- **Given** the poll has advanced to Phase 2  
-- **When** a member selects exactly one candidate and taps **Lock In Vote**  
-- **Then** the vote is submitted via `submitPhase2Vote`, the UI marks the user as locked, and further edits are blocked.
+- **Given** Phase 2 is active  
+- **When** a member selects exactly one candidate and taps **Lock In Vote**
+- **Then** the vote is submitted, the member is marked Locked, and further edits are blocked.
 
-**AC-POLL-06: Results & navigation**  
-- **Given** the poll is closed  
-- **When** users revisit the poll or stay in-session  
-- **Then** **PollResultScreen** displays the ranked list with a winner highlight and a **Back to Team** button that returns to the originating Team Detail page.
+**AC-POLL-06: Results & completion**  
+- **Given** the poll closes and the **Results** screen is shown  
+- **When** the user taps **Return to My Teams.**
+- **Then** the app finalizes the poll on the backend (status=completed, winner persisted, active flag cleared) idempotently and navigates to My Teams, where the team shows Active Poll = off and Last Meal Poll updated.
 
 ---
 
