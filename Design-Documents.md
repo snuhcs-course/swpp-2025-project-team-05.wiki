@@ -108,7 +108,7 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 ---
 
-## Database Model Schema
+## Firestore Schema
 
 ### `users` Collection — Schema
 
@@ -167,6 +167,24 @@ Supports team creation, history tracking, and collaborative menu voting.
 | `lockedInUsers`     | string[]             | Users who have submitted final votes & cannot modify them |
 | `resultRanking`     | string[]             | Final ranking of candidates |
 
+
+---
+
+## Food Database Schema
+
+| Field               | Type            | Description                          |
+|---------------------|-----------------|--------------------------------------|
+| `food_id`           | string          | Unique identifier for each menu item |
+| `name`              | string          | Name of the dish                     |
+| `description`       | string          | Short menu description               |
+| `cuisine`           | string          | Cuisine type (e.g., korean, western) |
+| `ingredients`       | string[]        | Ingredient list                      |
+| `spice_level`       | int             | Spice index (0=none, up to 4=spicy)  |
+| `meal_type`         | string          | Dish type (e.g., rice-based, noodle-based) |
+| `heaviness`         | string          | Meal heaviness (e.g., light, medium, heavy)|
+| `nutrition`         | string[]        | Nutritional breakdown: calories, protein, fat, carbs |
+| `allergens`         | string[]        | Allergen tags derived from ingredients |
+| `dietary_violation` | string[]        | Diet types this item violates       |
 
 ---
 
