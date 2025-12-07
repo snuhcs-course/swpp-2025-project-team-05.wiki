@@ -27,7 +27,9 @@ e.g.)
 * Mixed-diet groups: at least one member has allergies/celiac/religious rules — confidence that suggestions never violate hard constraints.
 
 # 4. Competitive Landscape
-![Competitive Landscape](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/comp_land.png)
+![Competitive Landscape](https://github.com/user-attachments/assets/5f9d95d8-019e-48d1-8174-4b519328415c)
+
+
 
 This matrix compares Veato with three common solution categories: General Finders (Naver/Kakao Maps), Food Delivery Apps (Baemin/Coupang Eats), and Poll/Decision Tools (Kakao Polls/Google Forms).
 
