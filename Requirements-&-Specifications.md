@@ -292,7 +292,7 @@ As a team, we want to run structured meal polls so that everyone can veto unwant
 
 ### Team Management
 ---
-![teamm](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/teammanage.png)
+![myteamteam](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/myteamteam.png)
 
 ### My Profile Page
 ---
@@ -304,4 +304,4 @@ As a team, we want to run structured meal polls so that everyone can veto unwant
 
 ### Voting Session
 ---
-![votesesh](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/votesesh.png)
+![voting](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/voting.png)
