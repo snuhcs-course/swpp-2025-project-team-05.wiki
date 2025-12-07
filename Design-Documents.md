@@ -114,61 +114,58 @@ Supports team creation, history tracking, and collaborative menu voting.
 
 | Field                 | Type              | Description |
 |-----------------------|-------------------|-------------|
-| `uid`                 | string            | User ID (same as document ID) |
-| `username`            | string            | User’s name |
+| `uid`                 | string            | Unique user ID (Auth UID) |
+| `username`            | string            | User’s chosen display name |
 | `fullName`            | string            | User’s full name |
 | `email`               | string            | Email address |
+| `profileImageUrl`     | string            | Profile image |
 | `createdAt`           | Timestamp         | Account creation time |
 | `lastUpdated`         | Timestamp         | Last profile update time |
 | `onboardingCompleted` | boolean           | Whether onboarding is completed |
 | `allergies`           | string[]          | List of allergies |
-| `avoidIngredients`    | string[]          | Ingredients the user avoids |
-| `dietaryRestrictions` | string[]          | Dietary restrictions (e.g., VEGAN) |
-| `favoriteCuisines`    | string[]          | Preferred cuisine types |
+| `avoidIngredients`    | string[]          | Ingredients to avoids |
+| `dietaryRestrictions` | string[]          | Dietary restrictions |
+| `favoriteCuisines`    | string[]          | Preferred cuisines |
 | `mealTypePreferences` | string[]          | Preferred meal types |
-| `portionPreference`   | string            | Portion size preference (e.g., MEDIUM) |
 | `spiceTolerance`      | string            | Spice tolerance level (e.g., MEDIUM) |
 
 ### `usernames` Collection — Schema
 
 | Field   | Type   | Description                        |
 |---------|--------|------------------------------------|
-| `uid`   | string | The user ID that owns this username |
+| `uid`   | string | User ID that owns this username |
 
 ### `teams` Collection — Schema
 
 | Field               | Type            | Description                          |
 |---------------------|-----------------|--------------------------------------|
-| `id`                | string          | Team ID (same asdocument ID)         |
-| `name`              | string          | Team name                             |
-| `leaderId`          | string          | Leader user ID                        |
-| `members`           | string[]        | Member user ID list                   |
-| `createdAt`         | Timestamp       | Creation time                         |
-| `currentlyOpenPoll` | string / null   | Currently open poll ID                |
-| `lastMealPoll`      | string          | Last poll result (food name)          |
-| `lastMenu`          | string          | Last selected menu                    |
-| `occasionType`      | string          | Type of occasion                      |
+| `id`                | string          | Team ID                              |
+| `name`              | string          | Team name                            |
+| `leaderId`          | string          | Leader user ID                       |
+| `members`           | string[]        | Member user ID list                  |
+| `createdAt`         | Timestamp       | Team Creation time                   |
+| `currentlyOpenPoll` | string / null   | Currently open poll ID               |
+| `lastMealPoll`      | string          | Latest poll result (food name)       |
 
 ### `polls` Collection — Schema
 
 | Field               | Type                 | Description |
 |---------------------|----------------------|-------------|
-| `teamId`            | string               | ID of the team that owns this poll |
+| `teamId`            | string               | Identifier of the team that created this poll |
 | `teamName`          | string               | Team name |
 | `pollTitle`         | string               | Title of the poll |
-| `duration`          | number               | Duration of the poll (minutes) |
-| `startedTime`       | Timestamp            | Time when the poll started |
-| `status`            | string               | Poll status |
-| `phase`             | string               | Current phase |
-| `allCandidates`     | object[]             | all candidates |
-| `candidates`        | string[]             | candidates |
-| `phase1Votes`       | map<string,string[]> | Map of userId → chosen candidates (Phase 1) |
-| `phase2Candidates`  | string[]             | Candidates that proceed to Phase 2 |
-| `phase2Votes`       | map<string,string[]> | Map of userId → chosen candidates (Phase 2) |
-| `visibleCandidates` | string[]             | Candidates currently shown to users |
-| `lockedInUsers`     | string[]             | Users who cannot change their vote |
+| `duration`          | number               | Poll duration in minutes |
+| `startedTime`       | Timestamp            | Timestamp indicating when the poll began |
+| `status`            | string               | Poll current status |
+| `phase`             | string               | Current poll phase |
+| `allCandidates`     | object[]             | Full list of generated menu candidates |
+| `candidates`        | string[]             | Candidate names used in voting |
+| `phase1Votes`       | map<string,string[]> | Mapping of user ID to their selected candidates in Phase 1 |
+| `phase2Candidates`  | string[]             | Candidates list that advances to Phase 2 |
+| `phase2Votes`       | map<string,string[]> | Mapping of user ID to their selected candidates in Phase 2 |
+| `visibleCandidates` | string[]             | Candidates currently displayed to users |
+| `lockedInUsers`     | string[]             | Users who have submitted final votes & cannot modify them |
 | `resultRanking`     | string[]             | Final ranking of candidates |
-| `votes`             | map<string,string[]> | Legacy/general vote map (if used) |
 
 
 ---
