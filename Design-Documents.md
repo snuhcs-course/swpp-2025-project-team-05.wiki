@@ -217,7 +217,7 @@ This section defines how coverage is measured and verified:
 
 ### 6. Results
 ### a. Unit Testing
-<img width="600" height="400" alt="Unit Testing Coverage" src="https://github.com/user-attachments/assets/2abe937b-88f3-49b9-8788-e0cab147f3fb" />
+<img width="1919" height="580" alt="unit testing result" src="https://github.com/user-attachments/assets/b3a7ba1d-85f7-480d-873a-a3fa34d6664c" />
 
 - **Location**: app/src/test/java
 - **Frameworks**: JUnit 4, Mockito, Robolectric, Kotlin Coroutines Test, Truth
