@@ -229,93 +229,28 @@ This section defines how coverage is measured and verified:
   - Using Robolectric to test Compose UI logic (button click, visibility and state changes, navigation triggers) on the JVM without an emulator.
 
 ### b. Integration Testing (Android Instrumented Tests)
-<img width="600" height="400" alt="Integration Test" src="https://github.com/user-attachments/assets/53a1387c-b73b-43f0-bfa9-be4e759e4954" />
+| Class | Tests | Failures | Skipped | Duration | Success rate |
+|-------|-------|----------|---------|----------|--------------|
+| **AuthFirestoreIntegrationTest** | 5 | 0 | 0 | 6s | 100% |
+| **FirestoreIntegrationTest** | 8 | 0 | 0 | 10s | 100% |
+| **LoginIntegrationTest** | 5 | 0 | 0 | 3s | 100% |
+| **ProfileActivityIntegrationTest** | 16 | 0 | 0 | 13s | 100% |
+| **PreferencesIntegrationTest** | 6 | 0 | 0 | 6s | 100% |
+| **TeamEndToEndIntegrationTest** | 3 | 0 | 0 | 5s | 100% |
+| **TeamIntegrationTest** | 12 | 0 | 0 | 13s | 100% |
+| **VoteSettingActivityIntegrationTest** | 8 | 0 | 0 | 15s | 100% |
 
 - **Location**: app/src/androidTest/java
 - **Frameworks**: AndroidJUnit4, Espresso, Firebase Test SDK
 - **Purpose**:
-  Integration testing validates real interactions between components — from ViewModels and Activities to Firestore and Authentication — on an emulator or real device.
+To validate end-to-end interactions among Activities, ViewModels, Firebase Authentication, and Firestore while running on a real Android environment (emulator or device). Integration tests ensure that UI components, business logic, and remote data operations work correctly together, and that workflows such as login, profile editing, team creation, and poll setup behave exactly as expected during real app usage.
 - **Main Focus**:
-  - Ensure smooth end-to-end communication between frontend and backend.
-  - Verify that UI actions trigger correct data operations and Firestore updates.  
-  - Confirm that user authentication, profile saving, and team workflows behave correctly in real runtime environments.
-
-
-<img width="600" height="400" alt="스크린샷 2025-11-30 194744" src="https://github.com/user-attachments/assets/8fcf569d-80b4-433f-b005-59a37d2ed684" />
-<img width="600" height="400" alt="스크린샷 2025-11-30 194316" src="https://github.com/user-attachments/assets/b1346799-8701-48b6-872e-cf4f3e2085da" />
-<img width="600" height="400" alt="스크린샷 2025-11-30 194411" src="https://github.com/user-attachments/assets/efeebc7c-8be3-4eab-8ac6-e359944026a7" />
-<img width="600" height="400" alt="스크린샷 2025-11-30 194621" src="https://github.com/user-attachments/assets/481795bd-d137-47bc-98f7-770f97e23904" />
-
-
-
----
-
-## Classes
-
-| Class | Tests | Failures | Skipped | Duration | Success rate |
-|-------|-------|----------|---------|----------|--------------|
-| **PreferencesIntegrationTest** | 6 | 0 | 0 | 6s | 100% |
-| **ProfileActivityIntegrationTest** | 16 | 0 | 0 | 13s | 100% |
-| **TeamIntegrationTest** | 12 | 0 | 0 | 13s | 100% |
-| **VoteSettingActivityIntegrationTest** | 8 | 0 | 0 | 15s | 100% |
-
----
-
-## Test Coverage Highlights
-
-### **PreferencesIntegrationTest (6 tests, 6/6 passed)**
-- Navigation to **MyTeams** and **MyProfile** works correctly.  
-- Spice tolerance levels and favorite cuisine options display properly.  
-- App bar shows **My Preferences** title.  
-- Saving preferences updates visible sections.
-
----
-
-### **ProfileActivityIntegrationTest (16 tests, 16/16 passed)**
-- App bar title correctly shown in View Mode.  
-- Edit Mode validation:  
-  - Edit actions hidden in View Mode  
-  - Enter/Exit and Cancel transitions behave correctly  
-- Dietary restriction chips visible  
-- Profile picture clickable in Edit Mode  
-- Back button: one instance only, clickable, no crash  
-- Bottom navigation bar:  
-  - Always visible  
-  - All items unique  
-  - Navigation to Preferences / Teams / Profile works  
-
----
-
-### **TeamIntegrationTest (12 tests, 12/12 passed)**
-- Team detail back navigation returns to My Teams list  
-- Create Team dialog:  
-  - Validates empty team name  
-  - Opens/closes normally  
-  - Can be opened multiple times  
-- Leader-only Start New Poll button visibility validated  
-- TopBar & BottomNavigation visible consistently  
-- Navigation from MyTeams to Profile/Preferences works  
-- Team detail loads and displays basic information  
-
----
-
-### **VoteSettingActivityIntegrationTest (8 tests, 8/8 passed)**
-- Poll creation full-flow validated:  
-  - Empty title → no crash  
-  - Whitespace-only title → rejected  
-  - No members selected → prevents start  
-  - All members selected by default  
-- Editing title & occasion works  
-- UI elements visible  
-- Member toggle updates selection state  
-- Duration dropdown works properly  
-
----
-
-## Testing Environment
-- **Location:** `app/src/androidTest/java`  
-- **Frameworks:** AndroidJUnit4, Espresso, Firebase SDK  
-- **Device:** Android Medium_Phone Emulator  
+  - **UI → ViewModel → Firestore communication**: Confirming that UI events (button clicks, text input, navigation) correctly trigger ViewModel functions, which then persist or retrieve data from Firestore.
+  - **Authentication workflows**: Validating login, logout, session handling, and Firestore document loading after successful authentication.
+  - **Profile & Preferences workflows**: Ensuring editing modes, validation rules, saving operations, and UI updates occur correctly with Firestore-backed data.
+  - **Team management flows**: Testing team creation dialogs, leader-only permissions, member list display, and accurate loading of team details.
+  - **Poll creation & setup**: Verifying title validation, member selection toggles, duration dropdown behavior, and correct Firestore writes for poll documents.
+  - **Navigation & UI stability**: Ensuring screens transition cleanly, elements remain visible, and no crashes occur when navigating between Profile, Preferences, Teams, and Vote Setting screens.
 
 ---
 
