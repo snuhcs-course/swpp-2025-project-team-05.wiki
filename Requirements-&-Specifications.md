@@ -5,6 +5,7 @@
 * v2.0 (2025-10-19) Rewrote acceptance criteria in user story.
 * v3.0 (2025-11-02) Updated UI Wireframe.
 * v4.0 (2025-11-30) Finalize.
+* v5.0 (2025-12-07) Updated UI Wireframe.
 
 # 2. Project Abstract
 **Veato** is a group meal decision assistant that removes the “what should we eat?” friction by cleanly separating **hard constraints** from **soft constraints** and by pairing a curated food database with an LLM-driven ranker. In a team voting session, Veato first hard-filters the menu catalog using each participant’s allergies, dietary restrictions (e.g., vegetarian, halal, gluten-free), and unwanted ingredients so that only safe, acceptable items remain. From this feasible set, the LLM then ranks menus using group soft preferences—favorite cuisines and spice preference—along with an optional occasion note (e.g., “high protein,” “kid-friendly,” “delivery-friendly”).
