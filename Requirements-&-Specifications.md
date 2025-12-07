@@ -300,8 +300,8 @@ As a team, we want to run structured meal polls so that everyone can veto unwant
 
 ### My Preferences Page
 ---
-![mypref](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/mypref.png)
+![myprefpref](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/myprefpref.png)
 
 ### Voting Session
 ---
-![vote](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/vote.png)
+![votesesh](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-05/main/docs/votesesh.png)
