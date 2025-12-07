@@ -1,10 +1,11 @@
 ##  Document Revision History
 | Version | Date | Author(s) | Key Updates |
 |----------|------|------------|--------------|
-| 1.5 | Nov 30 2025 | 쉬슈잔 | Initial version: Update Testing Plan & Unit Testing Result |
-| 1.4 | Nov 16 2025 | 안종혁 | Initial version: Update DB Schema |
-| 1.3 | Nov 02 2025 | 쉬슈잔 | Initial version: Update system architecture, Testing Plan |
-| 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Update system architecture, class diagrams |
+| 1.6 | Dec 07 2025 | 쉬슈잔 | Initial version: Updated Whole Document |
+| 1.5 | Nov 30 2025 | 쉬슈잔 | Initial version: Updated Testing Plan & Testing Result |
+| 1.4 | Nov 16 2025 | 안종혁 | Initial version: Updated DB Schema |
+| 1.3 | Nov 02 2025 | 쉬슈잔 | Initial version: Updated system architecture, Testing Plan |
+| 1.2 | Oct 26 2025 | 쉬슈잔 | Initial version: Updated system architecture, class diagrams |
 | 1.1 | Oct 5 2025 | 장세희 | Initial version: Added system architecture, class diagrams, database model, testing plan |
 | 1.0 | Oct 1 2025 | 강시온 | Initial version: Added template |
 
@@ -14,27 +15,34 @@
 
 ### **1. High-Level Architecture**
 
-Our application follows the **Client–Server Architecture** with a clear separation between **Frontend**, **Backend**, **Firebase**, and **AI Recommendation Layer**.  
-The **Frontend (Android)** communicates with the **Flask REST API** hosted on **Render** via **Retrofit (HTTP/JSON)**. The **Backend** handles token-based authentication, retrieves and stores user and team data in **Firebase Firestore**, and manages real-time poll synchronization between users.
+Our application adopts a **Client–Server Architecture** with four major components: **Frontend**, **Backend**, **Firebase**, and **AI Recommendation Layer**.  
 
-When a team starts a meal poll, the **Backend** calls the **AI Recommendation Layer**, which consists of a **Food Database** and a **Prompt-based LLM (OpenAI)**. The LLM receives team constraints (dietary restrictions, allergies, preferences) and generates ranked menu recommendations. The backend then returns the **Top 5 menus** to the Android app, where users can view, vote, or veto the results.
-![High Level System Architecture](https://github.com/user-attachments/assets/1bcba583-9302-4bc8-9a28-6d1e87fbb17b)
+The **Frontend (Android)** communicates with the **Flask REST API** hosted on **Render** via **Retrofit (HTTP/JSON)**. The **Backend** handles token-based authentication, retrieves and stores user and team data in **Firebase Firestore**, and is responsible for **real-time poll synchronization** across all members' devices.
+
+When a team starts a meal poll, the **Backend** calls the **AI Recommendation Layer**, which consists of a **Food Database** and a **Prompt-based LLM (OpenAI)**. The LLM receives team constraints (dietary restrictions, allergies, preferences) and generates ranked menu recommendations. 
+The backend then returns the **Top 5 menus** to the Android client. The frontend then allows users to view, vote, or veto, while listening to Firestore SnapshotListeners for real-time updates such as phase transitions, vote counts, veto actions, and updated candidate menus.
+![High Level System Architecture](https://github.com/user-attachments/assets/c58a3fd3-5711-44f1-a517-4bb67f841c6c)
+
+
 ***
 
 #### **External Libraries**
 - **Frontend (Android)**
   - Kotlin
   - Retrofit (For REST API communication between frontend and backend)
-  - Firebase Auth & Firestore SDK (For Data Management)
-  - Glide (Optional: TBD)
+  - Firebase Auth & Firestore SDK (For authentication & data management)
 - **Backend (Flask on Render)**
-  - Flask REST API (hosted on Render) 
+  - Flask REST API (Hosted on Render) 
   - Firebase Admin SDK 
-  - Requests / HTTPX (For making LLM API calls (GPT))
+  - Requests / HTTPX (For making LLM API calls)
   - Pydantic / JSON Libraries (For structured data validation and response formatting)
 - **AI Recommendation Module**
   - Food Database 
-  - OpenAI / Gemini Prompt-based LLM (Generates ranked food recommendations from team constraints)
+  - OpenAI Prompt-based LLM (Generates ranked food recommendations based on team constraints)
+- **Firebase**
+  - Firebase Firestore (Poll candidates, phases, votes, veto updates, ranked menus)
+  - Firebase Authentication (Login & token validation)
+  - Firebase Storage (For media storage)
 ---
 
 ## Class Diagrams and Data Models
